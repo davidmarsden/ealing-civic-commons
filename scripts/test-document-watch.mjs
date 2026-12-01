@@ -52,6 +52,10 @@ assert.deepEqual(asked, { sourceId: 'ealing-council-documents', limit: 100 });
 assert.deepEqual(fallback.items.map(item => [item.id, item.stale, item.staleSince]), [['b', true, '2026-10-05T00:00:00Z'], ['a', true, '2026-10-01T00:00:00Z']]);
 assert.deepEqual([fallback.archiveFallback.used, fallback.archiveFallback.shown, fallback.archiveFallback.archivedDocuments], [true, 2, 250]);
 assert.equal(fallback.ok, true);
+// An empty archive is not reported as a fallback in use.
+const emptyArchive = await buildDocumentWatch({ fetchDocuments: async () => result(4, 78, 0), listArchive: async () => ({ matchedSize: 0, records: [] }) });
+assert.deepEqual([emptyArchive.items.length, emptyArchive.archiveFallback.used], [0, false]);
+assert.match(emptyArchive.archiveFallback.reason, /no archived documents to show/);
 // Archive unavailable too: an honest empty result.
 const none = await buildDocumentWatch({ fetchDocuments: async () => result(0, 78, 0), listArchive: async () => { throw new Error('blobs down'); } });
 assert.deepEqual([none.items.length, none.archiveFallback.used, none.ok], [0, false, false]);

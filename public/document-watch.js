@@ -86,6 +86,9 @@ async function load() {
     const enabled = state.data?.diagnostics?.enabledFeeds ?? 0;
     status.textContent = `Updated ${new Intl.DateTimeFormat('en-GB', { hour:'2-digit', minute:'2-digit' }).format(new Date(state.data.generatedAt))} · ${responding}/${enabled} document feeds responding`;
     const fallback = state.data?.archiveFallback;
+    if (fallback && !fallback.used && !(state.data.items || []).length) {
+      status.textContent = `Ealing Council's document feeds are not working (${responding}/${enabled} responding), and there are no archived documents to show yet.`;
+    }
     if (fallback?.used) {
       status.textContent = `Ealing Council's document feeds are not working (${responding}/${enabled} responding). Showing the ${fallback.shown} most recent documents the Commons archived earlier; each shows when it was last confirmed.`;
     }

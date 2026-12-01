@@ -18,7 +18,10 @@ export async function buildDocumentWatch({ fetchDocuments = fetchEalingCouncilDo
       items = (archived.records || [])
         .map(record => ({ ...record.item, stale: true, staleSince: record.archivedAt || null }))
         .sort(byDate);
-      archiveFallback = { used: true, reason: result.error || 'The council document feeds returned no documents', archivedDocuments: archived.matchedSize ?? items.length, shown: items.length };
+      const reason = result.error || 'The council document feeds returned no documents';
+      archiveFallback = items.length
+        ? { used: true, reason, archivedDocuments: archived.matchedSize ?? items.length, shown: items.length }
+        : { used: false, reason: `${reason}; no archived documents to show` };
     } catch (error) {
       console.error('Document Watch archive fallback failed', error);
       archiveFallback = { used: false, reason: 'Archive unavailable' };
