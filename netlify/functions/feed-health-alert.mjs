@@ -9,8 +9,8 @@ import { store } from '../lib/feed-snapshot.mjs';
 // it only logs, and records nothing, so the first configured run reports
 // everything that is open.
 export async function runFeedHealthCheck({ blobs = store({ consistency: 'strong' }), send = sendMail, recipients = String(process.env.FEED_ALERT_EMAIL || '').split(',').map(value => value.trim()).filter(Boolean), canSend = mailConfigured(), now = Date.now() } = {}) {
-  const { snapshot, lastRun, previous } = await readAlertInputs(blobs);
-  const problems = feedProblems({ snapshot, lastRun, now });
+  const { snapshot, lastRun, previous, extraHealth } = await readAlertInputs(blobs);
+  const problems = feedProblems({ snapshot, lastRun, extraHealth, now });
   console.log(`Feed health: ${problems.length ? problems.map(problem => problem.key).join(', ') : 'no problems'}`);
   if (!recipients.length || !canSend) {
     if (problems.length) console.warn(`Feed health alert not sent: ${!recipients.length ? 'FEED_ALERT_EMAIL is not set' : 'email delivery is not configured'}`);

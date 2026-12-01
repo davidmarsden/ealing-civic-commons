@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { buildCombinedFeed } from './combined-feed.mjs';
 import { runArchive } from './item-archive.mjs';
 import { annotateRetrieval, fallbackAttempts, fallbackHosts, installFetchFallback } from '../lib/fetch-fallback.mjs';
+import { DOCUMENT_WATCH_STATE_KEY, documentWatchHealth } from '../lib/feed-alerts.mjs';
 import { acquireIngestLock, applySourceStates, readSourceState, releaseIngestLock, store, writeSnapshot, writeSourceState } from '../lib/feed-snapshot.mjs';
 
 // Background ingest: builds the combined feed once from every upstream source,
@@ -39,6 +40,10 @@ export async function runIngest({ origin, blobs = store({ consistency: 'strong' 
     console.log(`Feed snapshot written: ${feed.items.length} items; states ${JSON.stringify(feed.sourceStates)}; build ${buildMs}ms; slowest ${slowest.join(', ')}${problems.length ? `; problems ${problems.join(', ')}` : ''}`);
 
     const archived = await archive(live);
+    if (archived && 'documents' in archived) {
+      const before = await blobs.get(DOCUMENT_WATCH_STATE_KEY, { type: 'json' }).catch(() => null);
+      await blobs.setJSON(DOCUMENT_WATCH_STATE_KEY, documentWatchHealth(archived.documents, before, new Date(now()).toISOString())).catch(error => console.error('Document Watch state write failed', error));
+    }
     // After the archive step, whose deep fetches can use the fallback too.
     summary.fallbackRequests = fallbackAttempts(retrieval.log);
     if (retrieval.log.length) console.log(`Fetch fallback (${summary.fallbackRequests} requests): ${retrieval.log.map(entry => `${entry.host} ${entry.direct}→${entry.outcome}${entry.status ? ` ${entry.status}` : ''}`).join(', ')}`);

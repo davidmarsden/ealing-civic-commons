@@ -4,6 +4,9 @@ import { LAST_RUN_KEY, SNAPSHOT_KEY, SNAPSHOT_MAX_AGE_MS } from './feed-snapshot
 // failures visible on the site; these make them reach someone. Checked hourly by
 // the feed-health-alert scheduled function.
 export const ALERT_STATE_KEY = 'alerts/state';
+// Document Watch runs in the archive step, outside the combined feed, so its
+// health is kept here and checked with the feed's sources.
+export const DOCUMENT_WATCH_STATE_KEY = 'sources/document-watch';
 export const SOURCE_FAILING_ALERT_MS = 24 * 60 * 60 * 1000;
 export const REMIND_AFTER_MS = 24 * 60 * 60 * 1000;
 // A source whose address returns 404 or 410 has usually been moved or removed by
@@ -18,7 +21,7 @@ const hours = ms => `${Math.round(ms / (60 * 60 * 1000))} h`;
 const minutes = ms => `${Math.round(ms / 60000)} min`;
 
 // Problems, each with a stable key so repeated checks can tell new from ongoing.
-export function feedProblems({ snapshot, lastRun, now = Date.now() }) {
+export function feedProblems({ snapshot, lastRun, extraHealth = [], now = Date.now() }) {
   const problems = [];
   const generated = timeOf(snapshot?.generatedAt);
   if (!snapshot || generated == null) {
@@ -29,7 +32,7 @@ export function feedProblems({ snapshot, lastRun, now = Date.now() }) {
   if (lastRun?.finishedAt && lastRun.status && lastRun.status !== 'ok') {
     problems.push({ key: `ingest:${lastRun.status}`, text: `The last ingest run (${lastRun.finishedAt}) ended with status "${lastRun.status}"${lastRun.error ? `: ${lastRun.error}` : ''}.` });
   }
-  for (const entry of Array.isArray(snapshot?.health) ? snapshot.health : []) {
+  for (const entry of [...(Array.isArray(snapshot?.health) ? snapshot.health : []), ...extraHealth.filter(Boolean)]) {
     const since = timeOf(entry?.failingSince);
     const moved = MOVED.test(String(entry?.error || ''));
     if (!FAILED.has(entry?.state) || since == null || now - since < (moved ? SOURCE_MOVED_ALERT_MS : SOURCE_FAILING_ALERT_MS)) continue;
@@ -69,10 +72,33 @@ export function planAlert(problems, previous = null, now = Date.now()) {
 }
 
 export async function readAlertInputs(blobs) {
-  const [snapshot, lastRun, previous] = await Promise.all([
+  const [snapshot, lastRun, previous, documentWatch] = await Promise.all([
     blobs.get(SNAPSHOT_KEY, { type: 'json' }),
     blobs.get(LAST_RUN_KEY, { type: 'json' }),
-    blobs.get(ALERT_STATE_KEY, { type: 'json' })
+    blobs.get(ALERT_STATE_KEY, { type: 'json' }),
+    blobs.get(DOCUMENT_WATCH_STATE_KEY, { type: 'json' }).catch(() => null)
   ]);
-  return { snapshot, lastRun, previous };
+  return { snapshot, lastRun, previous, extraHealth: documentWatch ? [documentWatch] : [] };
+}
+
+// Document Watch counts as failing when fewer than half its council feeds
+// respond, or when they return no documents at all: a few feeds answering with
+// empty channels (Nov 2026) must not hide the rest failing.
+export function documentWatchHealth(result, previous = null, now = new Date().toISOString()) {
+  const d = result?.diagnostics || {};
+  const enabled = Number(d.enabledFeeds) || 0;
+  const responding = Number(d.respondingFeeds) || 0;
+  const items = Array.isArray(result?.items) ? result.items.length : 0;
+  const failed = !result || responding === 0 || responding * 2 < enabled || items === 0;
+  const errors = (Array.isArray(d.feeds) ? d.feeds : []).map(feed => feed?.error).filter(Boolean);
+  const common = errors.sort((a, b) => errors.filter(x => x === b).length - errors.filter(x => x === a).length)[0];
+  const base = { id: 'ealing-council-documents', name: 'Ealing Council — Document Watch', checkedAt: now, enabledFeeds: enabled, respondingFeeds: responding, itemCount: items };
+  if (!failed) return { ...base, state: 'current', failingSince: null, consecutiveFailures: 0, error: null };
+  return {
+    ...base,
+    state: 'unavailable',
+    failingSince: previous?.state === 'unavailable' && previous.failingSince ? previous.failingSince : now,
+    consecutiveFailures: (previous?.state === 'unavailable' ? previous.consecutiveFailures || 0 : 0) + 1,
+    error: result ? `${responding} of ${enabled} council document feeds responding, ${items} documents${common ? `; most common error: ${common}` : ''}` : 'Document Watch fetch failed'
+  };
 }
