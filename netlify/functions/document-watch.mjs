@@ -5,8 +5,9 @@ const SOURCE_ID = 'ealing-council-documents';
 const byDate = (a, b) => (b.publishedAt ? Date.parse(b.publishedAt) : 0) - (a.publishedAt ? Date.parse(a.publishedAt) : 0);
 
 // When the council's document feeds return nothing (they failed with HTTP 500 in
-// November 2026), the page shows the documents the Commons last archived, marked
-// stale with when each was last confirmed, rather than an empty list.
+// November 2026), the page shows the documents the Commons archived, marked
+// stale with the date each was first archived (the archive does not record later
+// sightings, so that is not a "last confirmed" date), rather than an empty list.
 export async function buildDocumentWatch({ fetchDocuments = fetchEalingCouncilDocuments, listArchive = listArchivedItems } = {}) {
   const result = await fetchDocuments();
   const live = [...(result.items || [])].sort(byDate);
@@ -16,7 +17,7 @@ export async function buildDocumentWatch({ fetchDocuments = fetchEalingCouncilDo
     try {
       const archived = await listArchive({ sourceId: SOURCE_ID, limit: 100 });
       items = (archived.records || [])
-        .map(record => ({ ...record.item, stale: true, staleSince: record.archivedAt || null }))
+        .map(record => ({ ...record.item, stale: true, archivedAt: record.archivedAt || null }))
         .sort(byDate);
       const reason = result.error || 'The council document feeds returned no documents';
       archiveFallback = items.length

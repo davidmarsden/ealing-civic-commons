@@ -39,7 +39,7 @@ assert.equal(live.items.length, 3);
 assert.equal(live.archiveFallback, null);
 assert.equal(live.items[0].publishedAt, '2026-11-03T00:00:00Z', 'newest first');
 
-// No live documents: archived ones are shown, marked stale with when they were last confirmed.
+// No live documents: archived ones are shown, marked stale with their archive date.
 let asked;
 const fallback = await buildDocumentWatch({
   fetchDocuments: async () => result(4, 78, 0),
@@ -49,7 +49,7 @@ const fallback = await buildDocumentWatch({
   ] }; }
 });
 assert.deepEqual(asked, { sourceId: 'ealing-council-documents', limit: 100 });
-assert.deepEqual(fallback.items.map(item => [item.id, item.stale, item.staleSince]), [['b', true, '2026-10-05T00:00:00Z'], ['a', true, '2026-10-01T00:00:00Z']]);
+assert.deepEqual(fallback.items.map(item => [item.id, item.stale, item.archivedAt]), [['b', true, '2026-10-05T00:00:00Z'], ['a', true, '2026-10-01T00:00:00Z']]);
 assert.deepEqual([fallback.archiveFallback.used, fallback.archiveFallback.shown, fallback.archiveFallback.archivedDocuments], [true, 2, 250]);
 assert.equal(fallback.ok, true);
 // An empty archive is not reported as a fallback in use.
