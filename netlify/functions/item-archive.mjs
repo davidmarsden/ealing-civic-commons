@@ -14,7 +14,7 @@ export async function runArchive(data) {
     const [documents, rich, stopTowers, victoriaHall, southallExtras, boroughTown] = await Promise.all([
       fetchEalingCouncilDocuments().catch(error => {
         console.error('Document Watch archive enrichment failed', error);
-        return { items: [] };
+        return null;
       }),
       fetchRichSourceFeed({ deep: true }).catch(error => {
         console.error('Rich source archive enrichment failed', error);
@@ -40,7 +40,7 @@ export async function runArchive(data) {
 
     const combined = [
       ...(data.items || []),
-      ...(documents.items || []),
+      ...(documents?.items || []),
       ...(rich.archiveItems || []),
       ...(stopTowers.archiveItems || []),
       ...(victoriaHall.archiveItems || []),
@@ -57,7 +57,7 @@ export async function runArchive(data) {
     const result = await archiveItems(items);
     const campaignCandidates = (stopTowers.archiveItems?.length || 0) + (victoriaHall.archiveItems?.length || 0);
     console.log(`Civic item archive complete: ${result.stored} stored; ${result.newCandidates} candidates; ${result.failed} failed; manifest ${result.manifestSize}; search index ${result.searchIndexSize} (complete: ${result.searchIndexComplete}, backfilled ${result.indexBackfilled}, written: ${result.searchIndexWritten}, bytes: ${result.searchIndexBytes ?? 'unchanged'}); archive timings ${JSON.stringify(result.timings)}; rich-source candidates ${rich.archiveItems?.length || 0}; campaign candidates ${campaignCandidates}; additional Southall candidates ${southallExtras.archiveItems?.length || 0}; borough/town candidates ${boroughTown.archiveItems?.length || 0}`);
-    return result;
+    return { ...result, documents };
   } catch (error) {
     console.error('Civic item archive failed', error);
     return { error: String(error?.message || error) };

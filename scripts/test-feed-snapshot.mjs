@@ -3,6 +3,7 @@
 // ingest lock, snapshot serving and a full ingest run, against the real
 // @netlify/blobs client and its local server.
 import assert from 'node:assert/strict';
+import { DOCUMENT_WATCH_STATE_KEY } from '../netlify/lib/feed-alerts.mjs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -167,6 +168,13 @@ try {
   assert.equal((await ingestBlobs.get(LAST_RUN_KEY, { type: 'json' })).status, 'failed');
   clock += 6 * 60_000;
   assert.equal((await runIngest({ origin: 'http://x', blobs: ingestBlobs, build: liveBuild, archive, now: () => clock })).status, 'ok', 'lock was released after the failure');
+
+  // The archive step's Document Watch result is recorded for the hourly alert check.
+  clock += 6 * 60_000;
+  const docsArchive = async () => ({ stored: 0, documents: { ok: true, items: [], diagnostics: { enabledFeeds: 78, respondingFeeds: 4, feeds: [{ ok: false, error: 'HTTP 500' }] } } });
+  assert.equal((await runIngest({ origin: 'http://x', blobs: ingestBlobs, build: liveBuild, archive: docsArchive, now: () => clock })).status, 'ok');
+  const docState = await ingestBlobs.get(DOCUMENT_WATCH_STATE_KEY, { type: 'json' });
+  assert.deepEqual([docState.state, docState.failingSince], ['unavailable', new Date(clock).toISOString()]);
 
   // Pages retrieved through the third-party fallback are labelled on their source,
   // and the fetch wrapper is always removed after the run.

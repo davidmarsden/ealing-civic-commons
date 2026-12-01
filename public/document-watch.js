@@ -69,7 +69,7 @@ function render() {
       : (item.towns || []).map(town => `<span class="tag">${esc(town)}</span>`).join('');
     const itemPath = `/items/${stableItemKey(item.id)}`;
     const category = item.documentCategory || 'Council document';
-    return `<article class="item"><div class="item-meta"><span class="source-pill official">Official record</span><div class="item-source">Ealing Council</div><div>${esc(fmtDate(item.publishedAt))}</div></div><div><button class="document-category" type="button" data-watch-category="${esc(category)}" title="Show only ${esc(category)} documents">${esc(category)}</button><h3><a href="${esc(itemPath)}">${esc(item.title)}</a></h3>${item.summary ? `<p class="item-summary">${esc(item.summary)}</p>` : ''}<div class="item-actions"><a href="${esc(itemPath)}">Add context →</a><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Open council document ↗</a></div><div class="tags">${places}${(item.topics || []).map(topic => `<span class="tag">${esc(topic)}</span>`).join('')}</div>${item.metadataEnriched ? '<div class="document-note">Description recovered from the linked Ealing Council download page.</div>' : ''}</div></article>`;
+    return `<article class="item"><div class="item-meta"><span class="source-pill official">Official record</span><div class="item-source">Ealing Council</div><div>${esc(fmtDate(item.publishedAt))}</div>${item.stale && item.archivedAt ? `<div class="document-note">Archived by the Commons ${esc(fmtDate(item.archivedAt))}</div>` : ''}</div><div><button class="document-category" type="button" data-watch-category="${esc(category)}" title="Show only ${esc(category)} documents">${esc(category)}</button><h3><a href="${esc(itemPath)}">${esc(item.title)}</a></h3>${item.summary ? `<p class="item-summary">${esc(item.summary)}</p>` : ''}<div class="item-actions"><a href="${esc(itemPath)}">Add context →</a><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Open council document ↗</a></div><div class="tags">${places}${(item.topics || []).map(topic => `<span class="tag">${esc(topic)}</span>`).join('')}</div>${item.metadataEnriched ? '<div class="document-note">Description recovered from the linked Ealing Council download page.</div>' : ''}</div></article>`;
   }).join('');
   bindCategoryButtons(timeline);
 }
@@ -85,6 +85,13 @@ async function load() {
     const responding = state.data?.diagnostics?.respondingFeeds ?? 0;
     const enabled = state.data?.diagnostics?.enabledFeeds ?? 0;
     status.textContent = `Updated ${new Intl.DateTimeFormat('en-GB', { hour:'2-digit', minute:'2-digit' }).format(new Date(state.data.generatedAt))} · ${responding}/${enabled} document feeds responding`;
+    const fallback = state.data?.archiveFallback;
+    if (fallback && !fallback.used && !(state.data.items || []).length) {
+      status.textContent = `Ealing Council's document feeds are not working (${responding}/${enabled} responding), and there are no archived documents to show yet.`;
+    }
+    if (fallback?.used) {
+      status.textContent = `Ealing Council's document feeds are not working (${responding}/${enabled} responding). Showing the ${fallback.shown} most recent documents the Commons archived from them earlier, with the date each was archived.`;
+    }
     render();
   } catch {
     status.textContent = 'Document Watch is temporarily unavailable.';
