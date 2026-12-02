@@ -1,0 +1,7 @@
+# Weekly Briefing checklist
+
+1. Update `public/briefing.html` with the week's stories, diary and "Week of …" line.
+2. Copy last week's folder to `public/briefing/<Monday's date>/` and edit `cards.json`. Keep the `og-image` card: change its teaser to this week's headlines.
+3. Run `node scripts/briefing/render-cards.cjs public/briefing/<date>`. This renders the social cards and the 1200 × 630 link-preview image, then points `briefing.html`'s og:image and twitter:image tags at the new image. Each week gets a new image URL, so platforms don't keep showing last week's preview.
+4. Update `captions.md`, commit, and push to `main`.
+5. If the link was already shared on Facebook, refresh the preview in Facebook's Sharing Debugger.

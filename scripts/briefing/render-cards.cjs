@@ -1,6 +1,7 @@
 // Render social cards for a Briefing edition.
 // Usage: node scripts/briefing/render-cards.cjs public/briefing/2026-11-30
 // Reads <dir>/cards.json and writes 1080x1350 PNGs to <dir>/cards/ (type "og": a 1200x630 link-preview image).
+// If there is an "og" card, also points public/briefing.html's og:image/twitter:image at it.
 // Uses the Playwright + Chromium available in the dev environment (not a site dependency).
 const fs = require('fs');
 const path = require('path');
@@ -91,4 +92,20 @@ function render(card) {
     console.log('wrote', card.id);
   }
   await browser.close();
+
+  // Point the Briefing page's link-preview tags at this edition's image, so each week gets a fresh URL.
+  const og = spec.cards.find(c => c.type === 'og');
+  if (og) {
+    const pagePath = path.resolve(__dirname, '../../public/briefing.html');
+    const rel = path.relative(path.resolve(__dirname, '../../public'), path.join(outDir, `${og.id}.png`)).split(path.sep).join('/');
+    const img = `https://${spec.url.split('/')[0]}/${rel}`;
+    const alt = `The Briefing, ${spec.edition.replace(/^W/, 'w')}: what's happening in Ealing's seven towns, in plain English.`;
+    let html = fs.readFileSync(pagePath, 'utf8');
+    html = html
+      .replace(/(<meta property="og:image" content=")[^"]*/, `$1${img}`)
+      .replace(/(<meta name="twitter:image" content=")[^"]*/, `$1${img}`)
+      .replace(/(<meta property="og:image:alt" content=")[^"]*/, `$1${alt}`);
+    fs.writeFileSync(pagePath, html);
+    console.log('updated briefing.html preview image ->', img);
+  }
 })();
