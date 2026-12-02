@@ -1,0 +1,108 @@
+{
+  "edition": "Week of 30 November 2026",
+  "url": "ealing.civiccommons.co.uk/briefing.html",
+  "cards": [
+    {
+      "id": "00-cover",
+      "type": "cover",
+      "title": "This week in Ealing",
+      "items": [
+        "Walpole Park theatre row heads for a legal fight",
+        "Ombudsman warns council over missed deadlines",
+        "£175,000 bill for Southall “beds in sheds” landlord",
+        "Knife crackdown in Acton and Southall",
+        "£100 towards winter energy bills"
+      ]
+    },
+    {
+      "id": "01-walpole-park",
+      "type": "story",
+      "tag": "Ealing · Parks",
+      "stat": "1,200 seats",
+      "headline": "Walpole Park theatre row heads for a legal fight",
+      "body": "Campaigners against the temporary Troubadour theatre say they’ll raise money for legal and technical experts and take their opposition “as far as it must go”.",
+      "source": "EALING.NEWS · The View from W5"
+    },
+    {
+      "id": "02-ombudsman",
+      "type": "story",
+      "tag": "All towns · Council",
+      "stat": "“Erodes trust”",
+      "headline": "Ombudsman warns the council about missed deadlines",
+      "body": "When the Ombudsman tells Ealing Council to put something right, it sets a deadline. It says the council keeps missing them, and that makes things worse for the people affected.",
+      "source": "EALING.NEWS"
+    },
+    {
+      "id": "03-beds-in-sheds",
+      "type": "story",
+      "tag": "Southall · Housing",
+      "stat": "£175,000",
+      "headline": "Bill for Southall “beds in sheds” landlord",
+      "body": "He kept renting out an illegal garden building as a home after being told to stop. The council took him to court.",
+      "source": "Around Ealing · Visit Southall"
+    },
+    {
+      "id": "04-knife-crackdown",
+      "type": "story",
+      "tag": "Acton · Southall · Crime",
+      "stat": "4 arrests · 9 blades",
+      "headline": "Week-long knife crackdown across the borough",
+      "body": "A zombie knife was found in Southall, and an Acton shop sold a kitchen knife to an under-18 volunteer.",
+      "source": "EALING.NEWS"
+    },
+    {
+      "id": "05-energy-payment",
+      "type": "story",
+      "tag": "All towns · Money",
+      "stat": "£100",
+      "headline": "Help with winter energy bills",
+      "body": "A one-off government payment for council tax bands A to D. Pay council tax by direct debit? If you’re eligible, it goes straight into your account.",
+      "source": "Around Ealing (council)"
+    },
+    {
+      "id": "06-advent-calendars",
+      "type": "story",
+      "tag": "All towns · Christmas",
+      "stat": "380× the legal limit",
+      "headline": "Check those advent calendars",
+      "body": "Ealing trading standards found dangerous chemicals in toys inside fake Labubu advent calendars. About 12,500 were sold across the country.",
+      "source": "EALING.NEWS"
+    },
+    {
+      "id": "07-costons-lane",
+      "type": "story",
+      "tag": "Greenford · Nature",
+      "stat": "New: events tent",
+      "headline": "Costons Lane nature reserve opens up",
+      "body": "Ealing Wildlife Group volunteers, with Greener Ealing, have put up a covered space in the reserve. Oldfield Primary School has already visited.",
+      "source": "Ealing Wildlife Group"
+    },
+    {
+      "id": "08-coming-up",
+      "type": "diary",
+      "title": "Coming up at the council",
+      "items": [
+        [
+          "Tue 8 Dec, 7pm",
+          "Pension Fund Panel"
+        ],
+        [
+          "Wed 9 Dec, 7pm",
+          "Full Council"
+        ],
+        [
+          "Thu 10 Dec, 7pm",
+          "Economy and Sustainability Scrutiny Panel"
+        ]
+      ],
+      "note": "Agendas and links in the full Briefing."
+    },
+    {
+      "id": "09-end",
+      "type": "end",
+      "title": "Read the full Briefing",
+      "body": "Every story, explained in plain English, with links to the original sources. Choose your town.",
+      "cta": "Spotted something we missed? Tell us."
+    }
+  ]
+}
