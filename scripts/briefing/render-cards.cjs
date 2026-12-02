@@ -11,8 +11,8 @@ const dir = path.resolve(process.argv[2] || '.');
 const spec = JSON.parse(fs.readFileSync(path.join(dir, 'cards.json'), 'utf8'));
 const outDir = path.join(dir, 'cards');
 fs.mkdirSync(outDir, { recursive: true });
-const logo = fs.readFileSync(path.resolve(__dirname, '../../public/brand/ealing-pwa-512.svg'), 'utf8');
-const logoUri = 'data:image/svg+xml;base64,' + Buffer.from(logo).toString('base64');
+// The site's rooted-oak badge (same as the header lockup).
+const logoUri = 'data:image/webp;base64,' + fs.readFileSync(path.resolve(__dirname, '../../public/brand/ealing-oak-approved.webp')).toString('base64');
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -31,9 +31,15 @@ const css = `
   h1 { font-family: Georgia, serif; font-size: 84px; line-height: 1.06; letter-spacing: -.01em; margin-top: 40px; }
   .body { font-size: 46px; line-height: 1.38; margin-top: 34px; color: #2c3630; }
   .dark .body { color: #d7dfda; }
-  .foot { position: absolute; left: 84px; right: 84px; bottom: 64px; display: flex; align-items: center; justify-content: space-between; border-top: 3px solid currentColor; padding-top: 26px; font-size: 26px; }
-  .foot .brand { display: flex; align-items: center; gap: 16px; font-weight: 800; white-space: nowrap; }
-  .foot img { width: 56px; height: 56px; border-radius: 10px; }
+  .foot { position: absolute; left: 84px; right: 84px; bottom: 56px; display: flex; align-items: center; justify-content: space-between; border-top: 3px solid currentColor; padding-top: 24px; font-size: 26px; }
+  .lockup { display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+  .lockup img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; display: block; }
+  .lockup .div { width: 2px; height: 54px; background: currentColor; opacity: .45; }
+  .lockup .words { display: grid; line-height: 1; }
+  .lockup .name { font-family: Georgia, 'Times New Roman', serif; font-size: 30px; font-weight: 500; letter-spacing: .085em; }
+  .lockup .strap { margin-top: 8px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 10px; font-size: 16px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #1f5b42; }
+  .dark .lockup .strap { color: #c6dfd2; }
+  .lockup .strap i { height: 2px; background: currentColor; opacity: .75; }
   .foot .src { color: #68726c; text-align: right; max-width: 470px; font-size: 23px; line-height: 1.3; }
   .dark .foot .src { color: #c6dfd2; }
   .cover h1 { font-size: 120px; margin-top: 0; }
@@ -53,23 +59,25 @@ const css = `
   .og .foot { left: 64px; right: 64px; bottom: 40px; padding-top: 20px; }
 `;
 
-function foot(src, dark) {
-  return `<div class="foot"><div class="brand"><img src="${logoUri}" alt="">The Briefing · Ealing Civic Commons</div>${src ? `<div class="src">Source: ${esc(src)}</div>` : ''}</div>`;
+const lockup = `<div class="lockup"><img src="${logoUri}" alt=""><span class="div"></span><span class="words"><span class="name">CIVIC COMMONS</span><span class="strap"><i></i>Ealing<i></i></span></span></div>`;
+
+function foot(src) {
+  return `<div class="foot">${lockup}${src ? `<div class="src">Source: ${esc(src)}</div>` : ''}</div>`;
 }
 
 function render(card) {
   const top = `<div class="top"><span>The Briefing</span><span>${esc(spec.edition)}</span></div>`;
   if (card.type === 'cover') {
-    return `<div class="card dark cover">${top}<div class="main"><h1>${esc(card.title)}</h1><div class="edition">What’s happening in the borough’s seven towns</div><ul class="list">${card.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>${foot('', true)}</div>`;
+    return `<div class="card dark cover">${top}<div class="main"><h1>${esc(card.title)}</h1><div class="edition">What’s happening in the borough’s seven towns</div><ul class="list">${card.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>${foot('')}</div>`;
   }
   if (card.type === 'og') {
-    return `<div class="card dark og"><div class="top"><span>Ealing · Weekly</span><span>${esc(spec.edition)}</span></div><div class="main"><h1>${esc(card.title)}</h1><div class="edition">${esc(card.subtitle)}</div><p class="teaser">${esc(card.teaser)}</p></div><div class="foot"><div class="brand"><img src="${logoUri}" alt="">Ealing Civic Commons</div><div class="src">${esc(spec.url)}</div></div></div>`;
+    return `<div class="card dark og"><div class="top"><span>Ealing · Weekly</span><span>${esc(spec.edition)}</span></div><div class="main"><h1>${esc(card.title)}</h1><div class="edition">${esc(card.subtitle)}</div><p class="teaser">${esc(card.teaser)}</p></div><div class="foot">${lockup}<div class="src">${esc(spec.url)}</div></div></div>`;
   }
   if (card.type === 'diary') {
     return `<div class="card">${top}<div class="main"><h1 style="margin-top:0">${esc(card.title)}</h1><ul class="diary" style="margin-top:56px">${card.items.map(([when, what]) => `<li><b>${esc(when)}</b><span>${esc(what)}</span></li>`).join('')}</ul><p class="note">${esc(card.note)}</p></div>${foot('Ealing Council (ModernGov)')}</div>`;
   }
   if (card.type === 'end') {
-    return `<div class="card dark">${top}<div class="main"><h1 style="font-size:104px;margin-top:0">${esc(card.title)}</h1><p class="body">${esc(card.body)}</p><p class="url">${esc(spec.url)}</p><p class="cta">${esc(card.cta)}</p></div>${foot('', true)}</div>`;
+    return `<div class="card dark">${top}<div class="main"><h1 style="font-size:104px;margin-top:0">${esc(card.title)}</h1><p class="body">${esc(card.body)}</p><p class="url">${esc(spec.url)}</p><p class="cta">${esc(card.cta)}</p></div>${foot('')}</div>`;
   }
   const long = String(card.stat).length > 10 ? ' long' : '';
   return `<div class="card">${top}<div class="main"><span class="tag">${esc(card.tag)}</span><div class="stat${long}">${esc(card.stat)}</div><h1>${esc(card.headline)}</h1><p class="body">${esc(card.body)}</p></div>${foot(card.source)}</div>`;
