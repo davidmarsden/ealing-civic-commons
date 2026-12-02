@@ -1,11 +1,962 @@
 {
   "archive_version": 1,
-  "generated_at": "2026-11-24T17:46:07.605Z",
-  "latest_week": "16 Nov 2026",
+  "generated_at": "2026-12-02T02:31:21.118Z",
+  "latest_week": "23 Nov 2026",
   "source": "Ealing PAM / Civica Public Access",
   "canonical_source": "Ealing Council Planning Register",
   "place_link_rules_version": 1,
   "records": [
+    {
+      "id": "planning:ealing:263704cpl",
+      "reference": "263704CPL",
+      "address": "66 Western Avenue Acton W3 7TY",
+      "proposal": "Single storey detached outbuilding (following demolition of existing outbuilding) (Lawful Development Certificate for a Proposed Development)",
+      "status": "Permitted Development",
+      "validated_date": "2026-11-27",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TMJ6TRJMKRE00&activeTab=summary",
+      "application_type": "Certificate of Lawfulness - Proposed",
+      "ward": "East Acton",
+      "expected_decision_level": "Not Available",
+      "town": "Acton",
+      "category": "Planning application",
+      "out_of_borough": false,
+      "commons_path": "/planning/263704cpl",
+      "place_links": [
+        {
+          "route": "places/acton",
+          "label": "Acton",
+          "relationship": "located_in",
+          "provenance": "town-classification"
+        }
+      ],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "66 Western Avenue Acton W3 7TY",
+          "proposal": "Single storey detached outbuilding (following demolition of existing outbuilding) (Lawful Development Certificate for a Proposed Development)",
+          "status": "Permitted Development",
+          "validated_date": "2026-11-27",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TMJ6TRJMKRE00&activeTab=summary",
+          "town": "Acton",
+          "category": "Planning application",
+          "out_of_borough": false,
+          "place_links": [
+            {
+              "route": "places/acton",
+              "label": "Acton",
+              "relationship": "located_in",
+              "provenance": "town-classification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:263731cpl",
+      "reference": "263731CPL",
+      "address": "51 Waverley Gardens North Circular Road Park Royal NW10 7EE",
+      "proposal": "Rear roof extension; installation of two rooflights to front roofslope (Lawful Development Certificate for a Proposed Development)",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-27",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TMLI8TJMKUJ00&activeTab=summary",
+      "application_type": "Certificate of Lawfulness - Proposed",
+      "ward": "Hanger Hill",
+      "expected_decision_level": "Not Available",
+      "town": null,
+      "category": "Planning application",
+      "out_of_borough": false,
+      "commons_path": "/planning/263731cpl",
+      "place_links": [],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "51 Waverley Gardens North Circular Road Park Royal NW10 7EE",
+          "proposal": "Rear roof extension; installation of two rooflights to front roofslope (Lawful Development Certificate for a Proposed Development)",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-27",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TMLI8TJMKUJ00&activeTab=summary",
+          "town": null,
+          "category": "Planning application",
+          "out_of_borough": false,
+          "place_links": []
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:264297opdcob",
+      "reference": "264297OPDCOB",
+      "address": "Woodward Buildings 1 Victoria Road Acton W3 6FA",
+      "proposal": "Rooftop installation of 3 x tripod roof mounts, supporting 6 x sector antennas, positioned on three corners of the building, together with a steel grillage, supporting 3 x equipment cabinets. In addition, the application includes for 2 x 600mm dish antennas on a pole mount (Out of Borough Consultation from the OPDC)",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-27",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP5T7RJM0KK00&activeTab=summary",
+      "application_type": "OPDC Consultation by Other Boroughs",
+      "ward": "North Acton",
+      "expected_decision_level": "Not Available",
+      "town": "Acton",
+      "category": "Out of borough",
+      "out_of_borough": true,
+      "commons_path": "/planning/264297opdcob",
+      "place_links": [
+        {
+          "route": "places/acton",
+          "label": "Acton",
+          "relationship": "located_in",
+          "provenance": "town-classification"
+        }
+      ],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "Woodward Buildings 1 Victoria Road Acton W3 6FA",
+          "proposal": "Rooftop installation of 3 x tripod roof mounts, supporting 6 x sector antennas, positioned on three corners of the building, together with a steel grillage, supporting 3 x equipment cabinets. In addition, the application includes for 2 x 600mm dish antennas on a pole mount (Out of Borough Consultation from the OPDC)",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-27",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP5T7RJM0KK00&activeTab=summary",
+          "town": "Acton",
+          "category": "Out of borough",
+          "out_of_borough": true,
+          "place_links": [
+            {
+              "route": "places/acton",
+              "label": "Acton",
+              "relationship": "located_in",
+              "provenance": "town-classification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:264304ptc",
+      "reference": "264304PTC",
+      "address": "19 Marlborough Crescent Chiswick Ealing W4 1HE",
+      "proposal": "T1 Magnolia fell to ground level and grind down stump approx. 200mm below ground level.",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-27",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP669WJMMUR00&activeTab=summary",
+      "application_type": "Works to a tree Conservation Area",
+      "ward": "Southfield",
+      "expected_decision_level": "Not Available",
+      "town": null,
+      "category": "Tree works",
+      "out_of_borough": false,
+      "commons_path": "/planning/264304ptc",
+      "place_links": [],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "19 Marlborough Crescent Chiswick Ealing W4 1HE",
+          "proposal": "T1 Magnolia fell to ground level and grind down stump approx. 200mm below ground level.",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-27",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP669WJMMUR00&activeTab=summary",
+          "town": null,
+          "category": "Tree works",
+          "out_of_borough": false,
+          "place_links": []
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:264390palhe",
+      "reference": "264390PALHE",
+      "address": "28 Alexandra Avenue Southall UB1 2AL",
+      "proposal": "Single storey rear extension (max 6m deep and max 3m high) (42 Days Prior Approval Notification Process)",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-27",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TPBI8ZJM0KK00&activeTab=summary",
+      "application_type": "Prior Approval - Larger Home Extension",
+      "ward": "Dormers Wells",
+      "expected_decision_level": "Not Available",
+      "town": "Southall",
+      "category": "Prior approval",
+      "out_of_borough": false,
+      "commons_path": "/planning/264390palhe",
+      "place_links": [
+        {
+          "route": "places/southall",
+          "label": "Southall",
+          "relationship": "located_in",
+          "provenance": "town-classification"
+        }
+      ],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "28 Alexandra Avenue Southall UB1 2AL",
+          "proposal": "Single storey rear extension (max 6m deep and max 3m high) (42 Days Prior Approval Notification Process)",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-27",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TPBI8ZJM0KK00&activeTab=summary",
+          "town": "Southall",
+          "category": "Prior approval",
+          "out_of_borough": false,
+          "place_links": [
+            {
+              "route": "places/southall",
+              "label": "Southall",
+              "relationship": "located_in",
+              "provenance": "town-classification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:263685ful",
+      "reference": "263685FUL",
+      "address": "406 & 408 Lady Margaret Road Southall UB1 2NL",
+      "proposal": "Single storey side/rear extension (Joint Application)",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-26",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TMHF8KJM0KW00&activeTab=summary",
+      "application_type": "Full Application",
+      "ward": "Lady Margaret",
+      "expected_decision_level": "Not Available",
+      "town": "Southall",
+      "category": "Planning application",
+      "out_of_borough": false,
+      "commons_path": "/planning/263685ful",
+      "place_links": [
+        {
+          "route": "places/southall",
+          "label": "Southall",
+          "relationship": "located_in",
+          "provenance": "town-classification"
+        }
+      ],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "406 & 408 Lady Margaret Road Southall UB1 2NL",
+          "proposal": "Single storey side/rear extension (Joint Application)",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-26",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TMHF8KJM0KW00&activeTab=summary",
+          "town": "Southall",
+          "category": "Planning application",
+          "out_of_borough": false,
+          "place_links": [
+            {
+              "route": "places/southall",
+              "label": "Southall",
+              "relationship": "located_in",
+              "provenance": "town-classification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:264286ptt",
+      "reference": "264286PTT",
+      "address": "Brentside High School Greenford Avenue Hanwell Ealing W7 1JJ",
+      "proposal": "TPO537 T530 False Acacia (Robinia pseudoacacia),to cut back, prune to give 3m clearance from building",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-26",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP3S65JMMSH00&activeTab=summary",
+      "application_type": "Works to a tree with a TPO",
+      "ward": "North Hanwell",
+      "expected_decision_level": "Not Available",
+      "town": "Greenford",
+      "category": "Tree works",
+      "out_of_borough": false,
+      "commons_path": "/planning/264286ptt",
+      "place_links": [
+        {
+          "route": "places/greenford",
+          "label": "Greenford",
+          "relationship": "located_in",
+          "provenance": "town-classification"
+        }
+      ],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "Brentside High School Greenford Avenue Hanwell Ealing W7 1JJ",
+          "proposal": "TPO537 T530 False Acacia (Robinia pseudoacacia),to cut back, prune to give 3m clearance from building",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-26",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP3S65JMMSH00&activeTab=summary",
+          "town": "Greenford",
+          "category": "Tree works",
+          "out_of_borough": false,
+          "place_links": [
+            {
+              "route": "places/greenford",
+              "label": "Greenford",
+              "relationship": "located_in",
+              "provenance": "town-classification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:264387palhe",
+      "reference": "264387PALHE",
+      "address": "114 Westbury Avenue Southall UB1 2XB",
+      "proposal": "Single storey rear extention (max 6m deep and max 3m high) (42 Days Prior Approval Notification Process)",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-26",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TPBGG5JM0KK00&activeTab=summary",
+      "application_type": "Prior Approval - Larger Home Extension",
+      "ward": "Lady Margaret",
+      "expected_decision_level": "Not Available",
+      "town": "Southall",
+      "category": "Prior approval",
+      "out_of_borough": false,
+      "commons_path": "/planning/264387palhe",
+      "place_links": [
+        {
+          "route": "places/southall",
+          "label": "Southall",
+          "relationship": "located_in",
+          "provenance": "town-classification"
+        }
+      ],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "114 Westbury Avenue Southall UB1 2XB",
+          "proposal": "Single storey rear extention (max 6m deep and max 3m high) (42 Days Prior Approval Notification Process)",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-26",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TPBGG5JM0KK00&activeTab=summary",
+          "town": "Southall",
+          "category": "Prior approval",
+          "out_of_borough": false,
+          "place_links": [
+            {
+              "route": "places/southall",
+              "label": "Southall",
+              "relationship": "located_in",
+              "provenance": "town-classification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:264273ptc",
+      "reference": "264273PTC",
+      "address": "Ayr Court Monks Drive Ealing W3 0EA",
+      "proposal": "G1 Lombardy Poplar x 2 (Ayr Court) reduce in height by approx. 10m (2m lower than illustrated image)",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-25",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP233WJMMQ200&activeTab=summary",
+      "application_type": "Works to a tree Conservation Area",
+      "ward": "Hanger Hill",
+      "expected_decision_level": "Not Available",
+      "town": null,
+      "category": "Tree works",
+      "out_of_borough": false,
+      "commons_path": "/planning/264273ptc",
+      "place_links": [],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "Ayr Court Monks Drive Ealing W3 0EA",
+          "proposal": "G1 Lombardy Poplar x 2 (Ayr Court) reduce in height by approx. 10m (2m lower than illustrated image)",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-25",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP233WJMMQ200&activeTab=summary",
+          "town": null,
+          "category": "Tree works",
+          "out_of_borough": false,
+          "place_links": []
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:264274ptc",
+      "reference": "264274PTC",
+      "address": "120 The Vale Acton Ealing W3 7JT",
+      "proposal": "T1 Sycamore Reduce all aspects of the crown by approx. 2-3m back to previous points of reduction,remove x1 lower lateral branch growing towards neighbouring property.",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-25",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP2346JMMQ400&activeTab=summary",
+      "application_type": "Works to a tree Conservation Area",
+      "ward": "East Acton",
+      "expected_decision_level": "Not Available",
+      "town": "Acton",
+      "category": "Tree works",
+      "out_of_borough": false,
+      "commons_path": "/planning/264274ptc",
+      "place_links": [
+        {
+          "route": "places/acton",
+          "label": "Acton",
+          "relationship": "located_in",
+          "provenance": "town-classification"
+        }
+      ],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "120 The Vale Acton Ealing W3 7JT",
+          "proposal": "T1 Sycamore Reduce all aspects of the crown by approx. 2-3m back to previous points of reduction,remove x1 lower lateral branch growing towards neighbouring property.",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-25",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP2346JMMQ400&activeTab=summary",
+          "town": "Acton",
+          "category": "Tree works",
+          "out_of_borough": false,
+          "place_links": [
+            {
+              "route": "places/acton",
+              "label": "Acton",
+              "relationship": "located_in",
+              "provenance": "town-classification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:264281nma",
+      "reference": "264281NMA",
+      "address": "Ealing Hospital Uxbridge Road Southall UB1 3HW",
+      "proposal": "Application for a Non Material Amendment (S96a) for installation of surface mounted mechanical and electrical containment along the building facade, a revised rooftop containment route, and four no. lightning protection rods in relation to planning permission 261844FUL dated 26.06.2026",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-25",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP2E6IJMMRX00&activeTab=summary",
+      "application_type": "Non-Material Amendment",
+      "ward": "Norwood Green",
+      "expected_decision_level": "Not Available",
+      "town": "Southall",
+      "category": "Planning application",
+      "out_of_borough": false,
+      "commons_path": "/planning/264281nma",
+      "place_links": [
+        {
+          "route": "places/southall",
+          "label": "Southall",
+          "relationship": "located_in",
+          "provenance": "town-classification"
+        }
+      ],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "Ealing Hospital Uxbridge Road Southall UB1 3HW",
+          "proposal": "Application for a Non Material Amendment (S96a) for installation of surface mounted mechanical and electrical containment along the building facade, a revised rooftop containment route, and four no. lightning protection rods in relation to planning permission 261844FUL dated 26.06.2026",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-25",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP2E6IJMMRX00&activeTab=summary",
+          "town": "Southall",
+          "category": "Planning application",
+          "out_of_borough": false,
+          "place_links": [
+            {
+              "route": "places/southall",
+              "label": "Southall",
+              "relationship": "located_in",
+              "provenance": "town-classification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:263153hh",
+      "reference": "263153HH",
+      "address": "113 Twyford Avenue Acton W3 9QG",
+      "proposal": "Installation of solar panels to side/rear main roofslope",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-24",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TJYZHCJMJ0Q00&activeTab=summary",
+      "application_type": "Householder",
+      "ward": "North Acton",
+      "expected_decision_level": "Not Available",
+      "town": "Acton",
+      "category": "Planning application",
+      "out_of_borough": false,
+      "commons_path": "/planning/263153hh",
+      "place_links": [
+        {
+          "route": "places/acton",
+          "label": "Acton",
+          "relationship": "located_in",
+          "provenance": "town-classification"
+        }
+      ],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "113 Twyford Avenue Acton W3 9QG",
+          "proposal": "Installation of solar panels to side/rear main roofslope",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-24",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TJYZHCJMJ0Q00&activeTab=summary",
+          "town": "Acton",
+          "category": "Planning application",
+          "out_of_borough": false,
+          "place_links": [
+            {
+              "route": "places/acton",
+              "label": "Acton",
+              "relationship": "located_in",
+              "provenance": "town-classification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:264258nma",
+      "reference": "264258NMA",
+      "address": "43 St Dunstans Avenue Acton W3 6QD",
+      "proposal": "Application for non-material amendment to planning permission reference 243191HH dated 09.10.2024 for 'Single storey rear outbuilding to be used as studio/gym/storage (following demolition of existing garage)'. Amendment seeks alterations to height; internal layout; cladding material pattern",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-24",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP0B65JMMOQ00&activeTab=summary",
+      "application_type": "Non-Material Amendment",
+      "ward": "East Acton",
+      "expected_decision_level": "Not Available",
+      "town": "Acton",
+      "category": "Planning application",
+      "out_of_borough": false,
+      "commons_path": "/planning/264258nma",
+      "place_links": [
+        {
+          "route": "places/acton",
+          "label": "Acton",
+          "relationship": "located_in",
+          "provenance": "town-classification"
+        }
+      ],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "43 St Dunstans Avenue Acton W3 6QD",
+          "proposal": "Application for non-material amendment to planning permission reference 243191HH dated 09.10.2024 for 'Single storey rear outbuilding to be used as studio/gym/storage (following demolition of existing garage)'. Amendment seeks alterations to height; internal layout; cladding material pattern",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-24",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP0B65JMMOQ00&activeTab=summary",
+          "town": "Acton",
+          "category": "Planning application",
+          "out_of_borough": false,
+          "place_links": [
+            {
+              "route": "places/acton",
+              "label": "Acton",
+              "relationship": "located_in",
+              "provenance": "town-classification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:264259ptc",
+      "reference": "264259PTC",
+      "address": "25 Flat C Inglis Road Ealing W5 3RL",
+      "proposal": "T2 Apple Reduce all aspects of the crown by approx. 1m to create a tight and tidy shape.",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-24",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP0B6HJMMOT00&activeTab=summary",
+      "application_type": "Works to a tree Conservation Area",
+      "ward": "Ealing Common",
+      "expected_decision_level": "Not Available",
+      "town": "Ealing",
+      "category": "Tree works",
+      "out_of_borough": false,
+      "commons_path": "/planning/264259ptc",
+      "place_links": [
+        {
+          "route": "places/ealing",
+          "label": "Ealing",
+          "relationship": "located_in",
+          "provenance": "town-classification"
+        }
+      ],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "25 Flat C Inglis Road Ealing W5 3RL",
+          "proposal": "T2 Apple Reduce all aspects of the crown by approx. 1m to create a tight and tidy shape.",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-24",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP0B6HJMMOT00&activeTab=summary",
+          "town": "Ealing",
+          "category": "Tree works",
+          "out_of_borough": false,
+          "place_links": [
+            {
+              "route": "places/ealing",
+              "label": "Ealing",
+              "relationship": "located_in",
+              "provenance": "town-classification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:264264nma",
+      "reference": "264264NMA",
+      "address": "61 Fletcher Road Chiswick Ealing W4 5AT",
+      "proposal": "Application for a Non-Material Amendment in (S96a) seeking to allow remove the approved air conditioning unit in relation to planning permission reference 260905HH dated 28/04/2026 for: Single storey rear extension (following demolition of existing rear addition); alterations to rear and side fenestrations; installation of air conditioning unit to rear elevation; rear outrigger roof extension; internal and external alterations; raising the sill to existing rear first floor window",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-24",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP0P8HJMMPD00&activeTab=summary",
+      "application_type": "Non-Material Amendment",
+      "ward": "Southfield",
+      "expected_decision_level": "Not Available",
+      "town": null,
+      "category": "Planning application",
+      "out_of_borough": false,
+      "commons_path": "/planning/264264nma",
+      "place_links": [],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "61 Fletcher Road Chiswick Ealing W4 5AT",
+          "proposal": "Application for a Non-Material Amendment in (S96a) seeking to allow remove the approved air conditioning unit in relation to planning permission reference 260905HH dated 28/04/2026 for: Single storey rear extension (following demolition of existing rear addition); alterations to rear and side fenestrations; installation of air conditioning unit to rear elevation; rear outrigger roof extension; internal and external alterations; raising the sill to existing rear first floor window",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-24",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP0P8HJMMPD00&activeTab=summary",
+          "town": null,
+          "category": "Planning application",
+          "out_of_borough": false,
+          "place_links": []
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:264276opdcob",
+      "reference": "264276OPDCOB",
+      "address": "Frogmore Industrial Estate Acton Lane Park Royal NW10 7NQ",
+      "proposal": "Hybrid planning application (part full/part outline) for redevelopment of the site to provide a data centre comprising a data hall building, generator building, substation, internal roads and circulation routes, landscaping, boundary treatments, vehicular access, and associated infrastructure; and erection of a 3 storey building providing a community room, training facility and workspaces. Full planning permission is sought for redevelopment of the site to provide a 12, 869 sqm (GIA) data centre (Class B8) comprising a data hall building (31.5m in height), generator building (31m in height), substation, internal roads and circulation routes, landscaping, boundary treatments, vehicular access, and associated infrastructure. Outline planning permission (with all matters reserved) is sought for the erection of a 3 storey building with a maximum floorspace of 810 sqm (GIA) providing a community room and training facility (Class F), and workspaces (Class E(g)).",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-24",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP23VHJM0KW00&activeTab=summary",
+      "application_type": "OPDC Consultation by Other Boroughs",
+      "ward": "North Acton",
+      "expected_decision_level": "Not Available",
+      "town": "Acton",
+      "category": "Out of borough",
+      "out_of_borough": true,
+      "commons_path": "/planning/264276opdcob",
+      "place_links": [
+        {
+          "route": "places/acton",
+          "label": "Acton",
+          "relationship": "located_in",
+          "provenance": "town-classification"
+        }
+      ],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "Frogmore Industrial Estate Acton Lane Park Royal NW10 7NQ",
+          "proposal": "Hybrid planning application (part full/part outline) for redevelopment of the site to provide a data centre comprising a data hall building, generator building, substation, internal roads and circulation routes, landscaping, boundary treatments, vehicular access, and associated infrastructure; and erection of a 3 storey building providing a community room, training facility and workspaces. Full planning permission is sought for redevelopment of the site to provide a 12, 869 sqm (GIA) data centre (Class B8) comprising a data hall building (31.5m in height), generator building (31m in height), substation, internal roads and circulation routes, landscaping, boundary treatments, vehicular access, and associated infrastructure. Outline planning permission (with all matters reserved) is sought for the erection of a 3 storey building with a maximum floorspace of 810 sqm (GIA) providing a community room and training facility (Class F), and workspaces (Class E(g)).",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-24",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP23VHJM0KW00&activeTab=summary",
+          "town": "Acton",
+          "category": "Out of borough",
+          "out_of_borough": true,
+          "place_links": [
+            {
+              "route": "places/acton",
+              "label": "Acton",
+              "relationship": "located_in",
+              "provenance": "town-classification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:264153ptt",
+      "reference": "264153PTT",
+      "address": "5 Elmcroft Close Ealing W5 2HQ",
+      "proposal": "T1 Spruce - Height of the tree to be reduced by 2m, the canopy is lifted to provide 2.5m ground clearance and over extended lateral branches are pruned back to improve shape",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-23",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TOJ99OJMMAP00&activeTab=summary",
+      "application_type": "Works to a tree with a TPO",
+      "ward": "Ealing Broadway",
+      "expected_decision_level": "Not Available",
+      "town": "Ealing",
+      "category": "Tree works",
+      "out_of_borough": false,
+      "commons_path": "/planning/264153ptt",
+      "place_links": [
+        {
+          "route": "places/ealing",
+          "label": "Ealing",
+          "relationship": "located_in",
+          "provenance": "town-classification"
+        }
+      ],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "5 Elmcroft Close Ealing W5 2HQ",
+          "proposal": "T1 Spruce - Height of the tree to be reduced by 2m, the canopy is lifted to provide 2.5m ground clearance and over extended lateral branches are pruned back to improve shape",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-23",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TOJ99OJMMAP00&activeTab=summary",
+          "town": "Ealing",
+          "category": "Tree works",
+          "out_of_borough": false,
+          "place_links": [
+            {
+              "route": "places/ealing",
+              "label": "Ealing",
+              "relationship": "located_in",
+              "provenance": "town-classification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:264253nma",
+      "reference": "264253NMA",
+      "address": "76 Kingsdown Avenue West Ealing W13 9PT",
+      "proposal": "Application for a Non-Material Amendment in (S96a) seeking to allow the first floor pitched roof to become a flat roof in relation to planning permission reference 262069HH dated 06/07/2026 for: Part single, part two storey rear extension; and internal and external associated alterations",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-23",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TOYOTHJMMNH00&activeTab=summary",
+      "application_type": "Non-Material Amendment",
+      "ward": "Walpole",
+      "expected_decision_level": "Not Available",
+      "town": "Ealing",
+      "category": "Planning application",
+      "out_of_borough": false,
+      "commons_path": "/planning/264253nma",
+      "place_links": [
+        {
+          "route": "places/ealing",
+          "label": "Ealing",
+          "relationship": "located_in",
+          "provenance": "town-classification"
+        }
+      ],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "76 Kingsdown Avenue West Ealing W13 9PT",
+          "proposal": "Application for a Non-Material Amendment in (S96a) seeking to allow the first floor pitched roof to become a flat roof in relation to planning permission reference 262069HH dated 06/07/2026 for: Part single, part two storey rear extension; and internal and external associated alterations",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-23",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TOYOTHJMMNH00&activeTab=summary",
+          "town": "Ealing",
+          "category": "Planning application",
+          "out_of_borough": false,
+          "place_links": [
+            {
+              "route": "places/ealing",
+              "label": "Ealing",
+              "relationship": "located_in",
+              "provenance": "town-classification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "planning:ealing:264293ptt",
+      "reference": "264293PTT",
+      "address": "Torkington House Creswick Road Acton W3 9HF",
+      "proposal": "TPO507 - 5DDD application T1 Poplar tree removal, has severe heartwood decay and a large cavity at the base of the trunk",
+      "status": "Pending Consideration",
+      "validated_date": "2026-11-23",
+      "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP5NBXJM0KK00&activeTab=summary",
+      "application_type": "Works to a tree with a TPO",
+      "ward": "North Acton",
+      "expected_decision_level": "Not Available",
+      "town": "Acton",
+      "category": "Tree works",
+      "out_of_borough": false,
+      "commons_path": "/planning/264293ptt",
+      "place_links": [
+        {
+          "route": "places/acton",
+          "label": "Acton",
+          "relationship": "located_in",
+          "provenance": "town-classification"
+        }
+      ],
+      "first_seen_week": "23 Nov 2026",
+      "last_seen_week": "23 Nov 2026",
+      "first_seen_at": "2026-12-02T02:31:21.118Z",
+      "last_seen_at": "2026-12-02T02:31:21.118Z",
+      "weeks_seen": [
+        "23 Nov 2026"
+      ],
+      "history": [
+        {
+          "observed_at": "2026-12-02T02:31:21.118Z",
+          "week": "23 Nov 2026",
+          "address": "Torkington House Creswick Road Acton W3 9HF",
+          "proposal": "TPO507 - 5DDD application T1 Poplar tree removal, has severe heartwood decay and a large cavity at the base of the trunk",
+          "status": "Pending Consideration",
+          "validated_date": "2026-11-23",
+          "authoritative_url": "https://pam.ealing.gov.uk/online-applications/applicationDetails.do?keyVal=TP5NBXJM0KK00&activeTab=summary",
+          "town": "Acton",
+          "category": "Tree works",
+          "out_of_borough": false,
+          "place_links": [
+            {
+              "route": "places/acton",
+              "label": "Acton",
+              "relationship": "located_in",
+              "provenance": "town-classification"
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "planning:ealing:264234palhe",
       "reference": "264234PALHE",
