@@ -1,6 +1,6 @@
 // Render social cards for a Briefing edition.
 // Usage: node scripts/briefing/render-cards.cjs public/briefing/2026-11-30
-// Reads <dir>/cards.json and writes 1080x1350 PNGs to <dir>/cards/.
+// Reads <dir>/cards.json and writes 1080x1350 PNGs to <dir>/cards/ (type "og": a 1200x630 link-preview image).
 // Uses the Playwright + Chromium available in the dev environment (not a site dependency).
 const fs = require('fs');
 const path = require('path');
@@ -45,6 +45,11 @@ const css = `
   .note { margin-top: 36px; font-size: 34px; color: #68726c; }
   .url { margin-top: 60px; font-size: 44px; font-weight: 800; color: #e5a676; word-break: break-all; }
   .cta { margin-top: 40px; font-size: 36px; color: #c6dfd2; }
+  .og { width: 1200px; height: 630px; padding: 56px 64px 130px; }
+  .og h1 { font-size: 92px; margin-top: 0; }
+  .og .edition { font-size: 30px; margin-top: 14px; color: #c6dfd2; }
+  .og .teaser { margin-top: 30px; font-size: 32px; line-height: 1.35; color: #e5a676; }
+  .og .foot { left: 64px; right: 64px; bottom: 40px; padding-top: 20px; }
 `;
 
 function foot(src, dark) {
@@ -55,6 +60,9 @@ function render(card) {
   const top = `<div class="top"><span>The Briefing</span><span>${esc(spec.edition)}</span></div>`;
   if (card.type === 'cover') {
     return `<div class="card dark cover">${top}<div class="main"><h1>${esc(card.title)}</h1><div class="edition">What’s happening in the borough’s seven towns</div><ul class="list">${card.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>${foot('', true)}</div>`;
+  }
+  if (card.type === 'og') {
+    return `<div class="card dark og"><div class="top"><span>Ealing · Weekly</span><span>${esc(spec.edition)}</span></div><div class="main"><h1>${esc(card.title)}</h1><div class="edition">${esc(card.subtitle)}</div><p class="teaser">${esc(card.teaser)}</p></div><div class="foot"><div class="brand"><img src="${logoUri}" alt="">Ealing Civic Commons</div><div class="src">${esc(spec.url)}</div></div></div>`;
   }
   if (card.type === 'diary') {
     return `<div class="card">${top}<div class="main"><h1 style="margin-top:0">${esc(card.title)}</h1><ul class="diary" style="margin-top:56px">${card.items.map(([when, what]) => `<li><b>${esc(when)}</b><span>${esc(what)}</span></li>`).join('')}</ul><p class="note">${esc(card.note)}</p></div>${foot('Ealing Council (ModernGov)')}</div>`;
@@ -70,7 +78,9 @@ function render(card) {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
   for (const card of spec.cards) {
-    await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${render(card)}</body></html>`);
+    const [w, h] = card.type === 'og' ? [1200, 630] : [1080, 1350];
+    await page.setViewportSize({ width: w, height: h });
+    await page.setContent(`<!doctype html><html><head><meta charset="utf-8"><style>${css} html, body { width: ${w}px; height: ${h}px; }</style></head><body>${render(card)}</body></html>`);
     const overflow = await page.evaluate(() => {
       const c = document.querySelector('.card'); const f = document.querySelector('.foot');
       const last = document.querySelector('.main') ? [...document.querySelector('.main').children].pop() : null;

@@ -103,6 +103,13 @@
       "title": "Read the full Briefing",
       "body": "Every story, explained in plain English, with links to the original sources. Choose your town.",
       "cta": "Spotted something we missed? Tell us."
+    },
+    {
+      "id": "og-image",
+      "type": "og",
+      "title": "The Briefing",
+      "subtitle": "What’s happening in Ealing’s seven towns, in plain English",
+      "teaser": "Walpole Park theatre row · Ombudsman warning · £175,000 “beds in sheds” bill · £100 energy payment"
     }
   ]
 }
