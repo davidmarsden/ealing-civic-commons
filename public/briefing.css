@@ -1,0 +1,31 @@
+/* Civic Commons Briefing: a short, curated weekly read in plain English. */
+.briefing-hero { padding: 48px 0 28px; border-bottom: 1px solid var(--line); }
+.briefing-hero h1 { font-family: Georgia, serif; font-size: clamp(2.1rem, 6vw, 3.4rem); line-height: 1.05; margin: 0 0 12px; }
+.briefing-hero .briefing-dek { color: var(--muted); max-width: 640px; font-size: 1.05rem; margin: 0; }
+.briefing-meta { margin-top: 14px; font-size: .9rem; color: var(--muted); }
+
+.briefing-towns { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+.briefing-towns button { font: inherit; font-size: .85rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.briefing-towns button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+
+.briefing-body { padding: 28px 0 64px; }
+.briefing-hero .wrap, .briefing-column { width: min(680px, calc(100% - 32px)); }
+.briefing-section-title { font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 850; color: var(--green); margin: 40px 0 6px; padding-top: 18px; border-top: 2px solid var(--ink); }
+
+.briefing-story { padding: 18px 0 22px; border-bottom: 1px solid var(--line); }
+.briefing-story[hidden] { display: none; }
+.briefing-story h2 { font-family: Georgia, serif; font-size: 1.45rem; line-height: 1.2; margin: 6px 0 10px; }
+.briefing-story p { margin: 0 0 10px; line-height: 1.55; font-size: 1.04rem; }
+.briefing-tags { display: flex; flex-wrap: wrap; gap: 6px; font-size: .74rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.briefing-tags span { border: 1px solid var(--line); border-radius: 4px; padding: 1px 6px; }
+.briefing-sources { font-size: .9rem; color: var(--muted); margin-top: 6px; }
+.briefing-sources a { color: var(--green); }
+.briefing-interest { font-size: .88rem; border-left: 3px solid var(--amber); padding: 4px 10px; color: var(--muted); }
+
+.briefing-diary { list-style: none; padding: 0; margin: 10px 0 0; }
+.briefing-diary li { padding: 10px 0; border-bottom: 1px solid var(--line); line-height: 1.45; }
+.briefing-diary strong { display: block; }
+
+.briefing-about { margin-top: 44px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; font-size: .95rem; }
+.briefing-about p { margin: 0 0 8px; }
+.briefing-empty { color: var(--muted); font-style: italic; }
