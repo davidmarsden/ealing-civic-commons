@@ -1,4 +1,6 @@
-*[Your note and photo here]*
+*[Your note here]*
+
+![Fresh Pom, a brightly lit fruit shop at night, piled with pomegranates inside and on the pavement.](https://southallstories.uk/uploads/2026/pxl-20261105-221559054.mp2.jpg) South Road, Southall Broadway.
 
 **In Southall**
 
