@@ -147,7 +147,10 @@ export default async request => {
   const origin = publicOrigin(request.url);
   const blobs = store();
   const listing = await blobs.list({ prefix: 'subscription/' });
-  if (!listing.blobs.length) return;
+  if (!listing.blobs.length) {
+    console.log('Civic Commons email dispatch: 0 subscriptions');
+    return;
+  }
 
   let shared;
   try {
@@ -159,9 +162,12 @@ export default async request => {
 
   let sent = 0;
   let failed = 0;
+  const statusCounts = {};
 
   for (const blob of listing.blobs) {
     const subscription = await blobs.get(blob.key, { type: 'json', consistency: 'strong' });
+    const status = subscription?.status || 'unknown';
+    statusCounts[status] = (statusCounts[status] || 0) + 1;
     try {
       const result = await processSubscription(blobs, blob.key, subscription, origin, shared);
       sent += result?.sent || 0;
@@ -172,7 +178,9 @@ export default async request => {
     }
   }
 
-  console.log(`Civic Commons email dispatch complete: ${sent} entries sent; ${failed} subscriptions failed`);
+  // Counts only: never log addresses.
+  const counts = Object.entries(statusCounts).map(([status, n]) => `${n} ${status}`).join(', ');
+  console.log(`Civic Commons email dispatch complete: ${listing.blobs.length} subscriptions (${counts}); ${sent} entries sent; ${failed} subscriptions failed`);
 };
 
 export const config = {
