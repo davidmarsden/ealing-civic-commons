@@ -42,7 +42,8 @@ export default async request => {
   let follows;
   try { follows = cleanFollows(body?.follows); }
   catch (error) { return json({ error: error.message }, 400); }
-  if (!followCount(follows)) return json({ error: 'Follow at least one story, source, place or topic first.' }, 400);
+  const briefing = body?.briefing === true;
+  if (!followCount(follows) && !briefing) return json({ error: 'Follow at least one story, source, place or topic first.' }, 400);
 
   const id = newSubscriptionId();
   const confirmationToken = newToken();
@@ -58,6 +59,8 @@ export default async request => {
     email,
     status: 'pending',
     follows,
+    briefing,
+    lastBriefingEdition: null,
     createdAt: now,
     confirmedAt: null,
     lastCheckedAt: null,
@@ -75,22 +78,23 @@ export default async request => {
   ]);
 
   const confirmUrl = `${siteOrigin}/.netlify/functions/email-confirm?token=${encodeURIComponent(confirmationToken)}`;
-  const summary = followSummary(follows);
+  const summary = [briefing ? 'The Briefing: a weekly email of what’s happening in Ealing’s seven towns' : '', followSummary(follows)].filter(Boolean).join('\n');
   const safeSummary = htmlEscape(summary).replace(/\n/g, '<br>');
+  const subject = briefing && !followCount(follows) ? 'Confirm your subscription to The Briefing' : 'Confirm your Civic Commons email alerts';
 
   try {
     await sendMail({
       to: email,
-      subject: 'Confirm your Civic Commons email alerts',
-      text: `Confirm your Civic Commons email alerts:\n\n${confirmUrl}\n\nYou asked to follow:\n${summary}\n\nNo account is being created. Alerts are chronological and contain no open or click tracking.`,
-      html: `<h1>Confirm your Civic Commons alerts</h1><p>Click the link below to start receiving new civic information that matches your follows.</p><p><a href="${htmlEscape(confirmUrl)}">Confirm email alerts</a></p><p><strong>You asked to follow:</strong><br>${safeSummary}</p><p>No account is being created. Alerts are chronological and contain no open or click tracking.</p>`
+      subject,
+      text: `${subject}:\n\n${confirmUrl}\n\nYou asked for:\n${summary}\n\nNo account is being created. No open or click tracking.`,
+      html: `<h1>${htmlEscape(subject)}</h1><p>Click the link below to confirm.</p><p><a href="${htmlEscape(confirmUrl)}">Confirm</a></p><p><strong>You asked for:</strong><br>${safeSummary}</p><p>No account is being created. No open or click tracking.</p>`
     });
   } catch (error) {
     console.error('Confirmation email failed', error);
     return json({ error: 'We could not send the confirmation email. Please try again later.' }, 502);
   }
 
-  return json({ ok: true, message: 'Check your inbox to confirm your alerts.' });
+  return json({ ok: true, message: briefing ? 'Nearly done: check your inbox and confirm.' : 'Check your inbox to confirm your alerts.' });
 };
 
 export const config = {

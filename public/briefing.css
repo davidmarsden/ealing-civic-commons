@@ -29,3 +29,14 @@
 .briefing-about { margin-top: 44px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; font-size: .95rem; }
 .briefing-about p { margin: 0 0 8px; }
 .briefing-empty { color: var(--muted); font-style: italic; }
+
+.briefing-signup { margin: 22px 0 0; padding: 14px 16px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; max-width: 520px; }
+.briefing-signup label { display: block; font-weight: 800; margin-bottom: 8px; }
+.briefing-signup-row { display: flex; gap: 8px; }
+.briefing-signup input[type="email"] { flex: 1; min-width: 0; font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
+.briefing-signup button { font: inherit; font-weight: 800; padding: 9px 16px; border: 0; border-radius: 8px; background: var(--green); color: #fff; cursor: pointer; }
+.briefing-signup button:disabled { opacity: .6; cursor: default; }
+.briefing-signup-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.briefing-signup-note { margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
+.briefing-signup-note.success { color: var(--green); font-weight: 700; }
+.briefing-signup-note.error { color: var(--amber); font-weight: 700; }

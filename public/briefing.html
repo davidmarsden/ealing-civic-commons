@@ -20,7 +20,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://ealing.civiccommons.co.uk/briefing/2026-11-30/cards/og-image.png" />
   <link rel="stylesheet" href="/styles.css" />
-  <link rel="stylesheet" href="/briefing.css?v=20261203-1" />
+  <link rel="stylesheet" href="/briefing.css?v=20261204-1" />
 </head>
 <body>
   <header class="site-header"><div class="wrap header-inner"><div><a class="brand" href="/">Civic Commons</a><div class="strap">Ealing</div></div><nav aria-label="Primary"><a href="/">Latest</a><a href="/briefing.html" aria-current="page">Briefing</a><a href="/explore.html">Explore</a><a href="/documents/">Documents</a><a href="/#about">About</a></nav></div></header>
@@ -31,6 +31,15 @@
       <h1>This week in Ealing</h1>
       <p class="briefing-dek">What's happening in the borough's seven towns, chosen from the Civic Commons source network and explained in plain English. Every story links to the original.</p>
       <p class="briefing-meta">Week of 30 November 2026 · Edited by David Marsden</p>
+      <form class="briefing-signup" id="briefingSignup" novalidate>
+        <label for="briefingEmail">Get The Briefing by email, once a week</label>
+        <div class="briefing-signup-row">
+          <input id="briefingEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.org">
+          <button type="submit">Sign up</button>
+        </div>
+        <input class="briefing-signup-trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="briefing-signup-note" data-signup-result role="status">Free. No tracking. Unsubscribe any time.</p>
+      </form>
       <ul class="briefing-towns" aria-label="Show stories for a town">
         <li><button type="button" data-town="" aria-pressed="true">All towns</button></li>
         <li><button type="button" data-town="Acton" aria-pressed="false">Acton</button></li>
@@ -161,6 +170,37 @@
       buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.town)));
       const initial = new URLSearchParams(location.search).get('town') || '';
       if (initial) show(initial);
+    })();
+  </script>
+  <script>
+    (() => {
+      const form = document.getElementById('briefingSignup');
+      if (!form) return;
+      const result = form.querySelector('[data-signup-result]');
+      const button = form.querySelector('button');
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const email = form.elements.email.value.trim();
+        if (!email || !form.elements.email.checkValidity()) { result.textContent = 'Enter a valid email address.'; result.className = 'briefing-signup-note error'; return; }
+        button.disabled = true; button.textContent = 'Sending…';
+        try {
+          const response = await fetch('/.netlify/functions/email-subscribe', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ email, website: form.elements.website.value, briefing: true, follows: {} })
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+          result.textContent = data.message || 'Nearly done: check your inbox and confirm.';
+          result.className = 'briefing-signup-note success';
+          form.elements.email.value = '';
+        } catch (error) {
+          result.textContent = error.message;
+          result.className = 'briefing-signup-note error';
+        } finally {
+          button.disabled = false; button.textContent = 'Sign up';
+        }
+      });
     })();
   </script>
 </body>

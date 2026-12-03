@@ -1,7 +1,9 @@
 import { XMLParser } from 'fast-xml-parser';
 import combinedFeedHandler from './combined-feed.mjs';
 import { loadPublishedContributions, renderPersonalFeed } from './personal-feed.mjs';
+import { briefingEmail, parseBriefing } from '../lib/briefing-email.mjs';
 import {
+  followCount,
   htmlEscape,
   mailConfigured,
   personalFeedUrl,
@@ -15,6 +17,35 @@ const arr = value => value == null ? [] : Array.isArray(value) ? value : [value]
 const textValue = value => typeof value === 'object' && value !== null ? value['#text'] ?? '' : value ?? '';
 const MAX_SEEN_GUIDS = 300;
 const MAX_ENTRIES_PER_EMAIL = 25;
+// A new Briefing edition waits this long after it first appears on the live page before it is
+// emailed, so the editor can fix a slip after merging without it landing in inboxes.
+const BRIEFING_HOLD_MS = 60 * 60 * 1000;
+const BRIEFING_STATE_KEY = 'briefing/state';
+
+// Returns the parsed live Briefing if its edition has been live for at least BRIEFING_HOLD_MS.
+async function loadReadyBriefing(blobs, origin) {
+  const response = await fetch(new URL('/briefing.html', origin), { headers: { 'cache-control': 'no-cache' } });
+  if (!response.ok) throw new Error(`Briefing page returned HTTP ${response.status}`);
+  const parsed = parseBriefing(await response.text(), origin);
+  if (!parsed.edition || !parsed.sections.some(section => section.stories.length)) throw new Error('Briefing page could not be parsed');
+  const state = await blobs.get(BRIEFING_STATE_KEY, { type: 'json', consistency: 'strong' });
+  if (state?.edition !== parsed.edition) {
+    await blobs.setJSON(BRIEFING_STATE_KEY, { edition: parsed.edition, firstSeenAt: new Date().toISOString() });
+    console.log(`Briefing edition "${parsed.edition}" seen; emails held for ${BRIEFING_HOLD_MS / 60000} minutes`);
+    return null;
+  }
+  return Date.now() - Date.parse(state.firstSeenAt) >= BRIEFING_HOLD_MS ? parsed : null;
+}
+
+async function processBriefing(blobs, key, briefing, origin) {
+  const current = await activeSubscription(blobs, key);
+  if (!current?.briefing || current.lastBriefingEdition === briefing.edition) return { sent: 0 };
+  const unsubscribeUrl = `${origin}/.netlify/functions/email-unsubscribe?token=${encodeURIComponent(current.unsubscribeToken)}`;
+  const { subject, html, text } = briefingEmail(briefing, unsubscribeUrl);
+  await sendMail({ to: current.email, subject, html, text });
+  await persistCursorIfActive(blobs, key, { lastBriefingEdition: briefing.edition, lastBriefingSentAt: new Date().toISOString() });
+  return { sent: 1 };
+}
 
 function plain(value = '') {
   return String(value).replace(/\s+/g, ' ').trim();
@@ -95,6 +126,8 @@ async function persistCursorIfActive(blobs, key, patch) {
 
 async function processSubscription(blobs, key, subscription, origin, shared) {
   if (subscription?.status !== 'active' || !subscription.email || !subscription.unsubscribeToken) return { skipped: true };
+  // Briefing-only subscribers follow nothing: an empty follow set must not mean "everything".
+  if (!followCount(subscription.follows || {})) return { skipped: true };
 
   let items;
   try {
@@ -162,12 +195,30 @@ export default async request => {
 
   let sent = 0;
   let failed = 0;
+  let briefingSent = 0;
+  let briefingSubscribers = 0;
   const statusCounts = {};
+
+  let briefing = null;
+  try {
+    briefing = await loadReadyBriefing(blobs, origin);
+  } catch (error) {
+    console.error('Briefing email skipped: page unavailable', error);
+  }
 
   for (const blob of listing.blobs) {
     const subscription = await blobs.get(blob.key, { type: 'json', consistency: 'strong' });
     const status = subscription?.status || 'unknown';
     statusCounts[status] = (statusCounts[status] || 0) + 1;
+    if (subscription?.briefing && status === 'active') briefingSubscribers += 1;
+    if (briefing && subscription?.briefing && status === 'active') {
+      try {
+        briefingSent += (await processBriefing(blobs, blob.key, briefing, origin)).sent;
+      } catch (error) {
+        failed += 1;
+        console.error(`Briefing email failed for ${blob.key}`, error);
+      }
+    }
     try {
       const result = await processSubscription(blobs, blob.key, subscription, origin, shared);
       sent += result?.sent || 0;
@@ -180,7 +231,7 @@ export default async request => {
 
   // Counts only: never log addresses.
   const counts = Object.entries(statusCounts).map(([status, n]) => `${n} ${status}`).join(', ');
-  console.log(`Civic Commons email dispatch complete: ${listing.blobs.length} subscriptions (${counts}); ${sent} entries sent; ${failed} subscriptions failed`);
+  console.log(`Civic Commons email dispatch complete: ${listing.blobs.length} subscriptions (${counts}; ${briefingSubscribers} Briefing); ${briefingSent} Briefing emails sent; ${sent} entries sent; ${failed} subscriptions failed`);
 };
 
 export const config = {

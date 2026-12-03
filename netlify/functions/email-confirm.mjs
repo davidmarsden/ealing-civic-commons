@@ -32,7 +32,7 @@ export default async request => {
   if (result.error) return result.error;
 
   if (request.method === 'GET') {
-    return page('Confirm email alerts', `<p>Confirm that you want Civic Commons to email future updates matching this follow set.</p><form method="post" action="/.netlify/functions/email-confirm"><input type="hidden" name="token" value="${token}"><button type="submit">Confirm email alerts</button></form><p><small>Opening this page does not activate alerts. You must press the button above.</small></p>`);
+    return page('Confirm email alerts', `<p>${result.subscription.briefing ? 'Confirm that you want The Briefing by email.' : 'Confirm that you want Civic Commons to email future updates matching this follow set.'}</p><form method="post" action="/.netlify/functions/email-confirm"><input type="hidden" name="token" value="${token}"><button type="submit">Confirm email alerts</button></form><p><small>Opening this page does not activate alerts. You must press the button above.</small></p>`);
   }
   if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
 
@@ -50,5 +50,8 @@ export default async request => {
   }
   await blobs.delete(pointerKey);
 
+  if (subscription.briefing && !Object.values(subscription.follows || {}).some(list => list?.length)) {
+    return page('You’re subscribed to The Briefing', '<p>Done. The latest Briefing will arrive shortly, then each new edition every week. Every email has an unsubscribe link.</p><p><a href="/briefing.html">Read this week’s Briefing →</a></p>');
+  }
   return page('Email alerts confirmed', '<p>Done. You’ll receive future Civic Commons items and approved updates that match these follows.</p><p>Confirmation starts the clock now, so we won’t dump the existing timeline into your inbox.</p>');
 };
