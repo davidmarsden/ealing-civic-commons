@@ -63,6 +63,7 @@ The following named source surfaces are configured in the current live aggregati
 | Positive Greenford | Greenford | Hyperlocal publishing | Native RSS | **INGESTING** |
 | Ealing Wildlife Group | Borough-wide | Environment / community | RSS with dated-blog fallback | **INGESTING** |
 | This Is Ealing | Borough-wide | Independent local publication (events, businesses, civic stories) | Substack RSS (added Dec 2026) | **INGESTING** |
+| Ealing Today (Neighbour Net) | Borough-wide | Local news, events and local democracy reporting | RSS; `#pages/…` article links kept as the item address (single-page app) (added Dec 2026) | **INGESTING** |
 | Around Ealing | Borough-wide | Official council publication | RSS; publisher town categories retained as place metadata | **INGESTING** |
 | Visions for Northolt | Northolt | Official regeneration/project publishing | Source-specific dated-page adapter | **INGESTING** |
 | Stop The Towers — Campaign News | Ealing | Planning / development campaign | Source-specific adapter; older material retained for civic memory | **INGESTING** |

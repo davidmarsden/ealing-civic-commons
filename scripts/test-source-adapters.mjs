@@ -15,6 +15,7 @@ const pages = new Map([
   [LIBDEMS_ARTICLE, await fixture('libdems-article.html')],
   ['https://southallcommunityalliance.com/feed/', await fixture('sca-feed.xml')],
   ['https://thisisealing.substack.com/feed', await fixture('thisisealing-feed.xml')],
+  ['https://www.ealingtoday.co.uk/rss.xml', await fixture('ealingtoday-feed.xml')],
   // LiteSpeed reCAPTCHA wall, served with HTTP 200 (captured 21 Nov 2026).
   ['https://www.ealinglabour.co.uk/', await fixture('ealinglabour-bot-verification.html')]
 ]);
@@ -67,6 +68,12 @@ const tie = borough.items.filter(item => item.sourceId === 'this-is-ealing');
 assert.equal(tie.length, 3, 'three items from the fixture');
 assert.ok(tie.every(item => item.boroughWide && item.url.startsWith('https://thisisealing.substack.com/p/') && item.publishedAt), 'dated, borough-wide Substack posts');
 assert.ok(borough.health.some(entry => entry.id === 'this-is-ealing' && entry.ok));
+// Ealing Today: each item keeps its own #pages/... address, so items stay distinct.
+const et = borough.items.filter(item => item.sourceId === 'ealing-today');
+assert.equal(et.length, 3);
+assert.equal(new Set(et.map(item => item.url)).size, 3, 'fragment kept: one address per article');
+assert.ok(et.some(item => item.url === 'https://www.ealingtoday.co.uk/#pages/ealingtoday:info:conschools083'));
+assert.ok(borough.items.filter(item => item.sourceId === 'this-is-ealing').every(item => !item.url.includes('#')), 'other sources still drop fragments');
 
 // Retired sources are gone, not silently failing.
 assert.equal(healthFor('norwood-green-residents'), undefined);

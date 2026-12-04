@@ -36,6 +36,20 @@ const RSS_SOURCES = [
     defaultTopics: ['Community']
   },
   {
+    // Ealing edition of the Neighbour Net network (with ChiswickW4 and ActonW3):
+    // local news, events and local democracy reporting. A single-page app, so
+    // its own articles exist only at #pages/... addresses; the fragment is kept.
+    id: 'ealing-today',
+    name: 'Ealing Today',
+    url: 'https://www.ealingtoday.co.uk/rss.xml',
+    homepage: 'https://www.ealingtoday.co.uk/',
+    sourceClass: 'Journalism / publishing',
+    towns: BOROUGH_TOWNS,
+    boroughWide: true,
+    keepFragment: true,
+    defaultTopics: ['Community']
+  },
+  {
     id: 'around-ealing',
     name: 'Around Ealing',
     url: 'https://www.aroundealing.com/feed/',
@@ -144,7 +158,7 @@ function rssItems(source, xml = '') {
     try {
       const url = new URL(link, source.homepage);
       if (!/^https?:$/.test(url.protocol)) continue;
-      url.hash = '';
+      if (!source.keepFragment) url.hash = '';
       canonicalUrl = url.toString();
     } catch {
       continue;

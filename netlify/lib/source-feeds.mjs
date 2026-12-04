@@ -22,6 +22,7 @@ export const PUBLIC_FEEDS = {
   'exposurebox-youtube': 'https://www.youtube.com/feeds/videos.xml?user=exposurebox',
   'gla-assembly-investigations': 'https://www.london.gov.uk/rss-feeds/80616',
   'gla-assembly-press-releases': 'https://www.london.gov.uk/rss-feeds/80611',
+  'ealing-today': 'https://www.ealingtoday.co.uk/rss.xml',
   'gla-assembly-publications': 'https://www.london.gov.uk/rss-feeds/80633',
   'gla-environment-publications': 'https://www.london.gov.uk/rss-feeds/80644',
   'gla-housing-land-publications': 'https://www.london.gov.uk/rss-feeds/80642',
