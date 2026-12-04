@@ -39,6 +39,7 @@ export const PUBLIC_FEEDS = {
   'southall-speaks': 'https://atterkalsi.substack.com/feed',
   'southall-stories': 'https://southallstories.uk/feed.xml',
   'southall-transition': 'https://southalltransition.org/feed/',
+  'this-is-ealing': 'https://thisisealing.substack.com/feed',
   'vicious-ealing-council': 'https://vicious-ealing-council.co.uk/feed/',
   'view-from-w5': 'https://theviewfromw5.substack.com/feed',
   'west-ealing-neighbours': 'https://www.westealingneighbours.org.uk/feed/',

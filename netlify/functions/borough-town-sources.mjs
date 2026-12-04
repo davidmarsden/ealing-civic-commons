@@ -24,6 +24,18 @@ const RSS_SOURCES = [
     defaultTopics: ['Environment', 'Community']
   },
   {
+    // Borough-wide independent publication (Substack): events, openings,
+    // interviews, local businesses and civic stories. Added Dec 2026.
+    id: 'this-is-ealing',
+    name: 'This Is Ealing',
+    url: 'https://thisisealing.substack.com/feed',
+    homepage: 'https://thisisealing.substack.com/',
+    sourceClass: 'Journalism / publishing',
+    towns: BOROUGH_TOWNS,
+    boroughWide: true,
+    defaultTopics: ['Community']
+  },
+  {
     id: 'around-ealing',
     name: 'Around Ealing',
     url: 'https://www.aroundealing.com/feed/',
