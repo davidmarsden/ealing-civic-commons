@@ -6,7 +6,7 @@
 
 .briefing-towns { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
 .briefing-towns button { font: inherit; font-size: .85rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
-.briefing-towns button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.briefing-towns button[aria-pressed="true"] { background: var(--fill-green, var(--green)); border-color: var(--green); color: #fff; }
 
 .briefing-body { padding: 28px 0 64px; }
 .briefing-hero .wrap, .briefing-column { width: min(680px, calc(100% - 32px)); }
@@ -34,7 +34,7 @@
 .briefing-signup label { display: block; font-weight: 800; margin-bottom: 8px; }
 .briefing-signup-row { display: flex; gap: 8px; }
 .briefing-signup input[type="email"] { flex: 1; min-width: 0; font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); }
-.briefing-signup button { font: inherit; font-weight: 800; padding: 9px 16px; border: 0; border-radius: 8px; background: var(--green); color: #fff; cursor: pointer; }
+.briefing-signup button { font: inherit; font-weight: 800; padding: 9px 16px; border: 0; border-radius: 8px; background: var(--fill-green, var(--green)); color: #fff; cursor: pointer; }
 .briefing-signup button:disabled { opacity: .6; cursor: default; }
 .briefing-signup-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .briefing-signup-note { margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
