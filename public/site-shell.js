@@ -139,7 +139,7 @@
     applyTownBrand(requestedTown());
   }
 
-  if (footer) footer.innerHTML = `<div class="wrap footer-inner"><span>${commonsName}</span><span><a href="https://civiccommons.co.uk/start/">Start a Civic Commons</a> · <a href="https://civiccommons.co.uk/" rel="home">Civic Commons network</a> · Original sources remain canonical.</span></div>`;
+  if (footer) footer.innerHTML = `<div class="wrap footer-inner"><span>${commonsName}</span><span><a href="https://civiccommons.co.uk/start/">Start a Civic Commons</a> · <a href="https://civiccommons.co.uk/" rel="home">Civic Commons network</a> · <a href="https://southallstories.uk/complaints-and-corrections/">Corrections and complaints</a> · Original sources remain canonical.</span></div>`;
 
   function newStatusToken() {
     const bytes = new Uint8Array(32); crypto.getRandomValues(bytes); let binary = '';
