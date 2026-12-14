@@ -36,6 +36,7 @@ jobs:
       - run: npm run test:source-links
       - run: npm run test:planning-refresh-guard
       - run: npm run test:moderngov
+      - run: npm run test:council-diary
       - run: npm run test:ealing-culture
       - run: npm run test:planning-ingest
       - run: npm run test:planning-backfill

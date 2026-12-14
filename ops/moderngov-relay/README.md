@@ -6,12 +6,18 @@ The production DigitalOcean Droplet has Reserved IPv4 **138.68.117.14** configur
 
 - `/_relay/moderngov/rss` → raw official ModernGov publication RSS
 - `/_relay/moderngov/petitions` → raw official Ealing petitions RSS
-- `/_relay/moderngov/health` → relay health for both feeds
+- `/_relay/moderngov/calendar` → ModernGov meetings calendar (ICS) for the committees the editor ticked, from today to a year ahead
+- `/_relay/moderngov/papers` → ModernGov committee papers RSS for the same committees (only once `PAPERS_URL` is set)
+- `/_relay/moderngov/health` → relay health for every feed
 
 It is deliberately **not** a general-purpose proxy. The only upstream URLs compiled into `server.mjs` are:
 
 - `https://ealing.moderngov.co.uk/mgRss.aspx?XXR=0`
 - `https://ealing.moderngov.co.uk/mgRss.aspx?f=2`
+- `https://ealing.moderngov.co.uk/mgAddCommitteesToVCalendar.aspx?XXR=0&TPID=4564712&AC=ICS&DR=<today>-<a year from today>&PID=4564711&$LO$=1` (the date range is rewritten on every fetch, so the export never runs out)
+- the committee papers RSS URL in `PAPERS_URL` (or `MODERNGOV_PAPERS_URL` on the host), once set
+
+To change which committees the calendar covers, tick them on ModernGov's "Download meeting dates" page, copy the new ICS link, and update `CALENDAR_TPID` and `CALENDAR_PID` in `server.mjs`. The papers feed works the same way from the "Automatic download of committee papers" page ("Get RSS link").
 
 Each feed has its own cache. Successful responses are cached for five minutes. If ModernGov fails after a successful fetch, the relay may serve that feed's cached response for up to 30 minutes rather than turning a brief upstream problem into a Commons outage.
 
@@ -68,7 +74,7 @@ curl -fsS https://chat-dev.ealing.civiccommons.co.uk/_relay/moderngov/petitions 
 ## Allow-list details for Ealing
 
 - server egress IPv4: `138.68.117.14`
-- destination URLs: `https://ealing.moderngov.co.uk/mgRss.aspx?XXR=0` and `https://ealing.moderngov.co.uk/mgRss.aspx?f=2`
+- destination URLs: `https://ealing.moderngov.co.uk/mgRss.aspx?XXR=0`, `https://ealing.moderngov.co.uk/mgRss.aspx?f=2`, `https://ealing.moderngov.co.uk/mgAddCommitteesToVCalendar.aspx` (meetings calendar) and the committee papers RSS
 - destination port: `443`
 
 ## Civic Commons behaviour

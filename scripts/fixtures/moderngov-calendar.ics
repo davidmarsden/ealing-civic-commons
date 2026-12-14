@@ -1,0 +1,486 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALDESC:Meetings at Ealing Council
+PRODID:-//Modern Mindset Ltd//modern.gov.co.uk/EN
+BEGIN:VEVENT
+UID:mg6905-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270225T190000Z
+DTEND:20270225T200000Z
+SEQUENCE:1
+SUMMARY:Audit Committee meeting\; 25/02/2027
+DESCRIPTION:19:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6905
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6895-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270127T170000Z
+DTEND:20270127T180000Z
+SEQUENCE:3
+SUMMARY:Cabinet meeting\; 27/01/2027
+DESCRIPTION:17:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6895
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6907-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270217T170000Z
+DTEND:20270217T180000Z
+SEQUENCE:3
+SUMMARY:Cabinet meeting\; 17/02/2027
+DESCRIPTION:17:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6907
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6917-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270324T170000Z
+DTEND:20270324T180000Z
+SEQUENCE:3
+SUMMARY:Cabinet meeting\; 24/03/2027
+DESCRIPTION:17:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6917
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6932-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270428T160000Z
+DTEND:20270428T170000Z
+SEQUENCE:3
+SUMMARY:Cabinet meeting\; 28/04/2027
+DESCRIPTION:17:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6932
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6918-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270310T000000Z
+DTEND:20270310T010000Z
+SEQUENCE:1
+SUMMARY:Children's Services Scrutiny Panel meeting\; 10/03/2027
+DESCRIPTION:Children's Services Scrutiny Panel meeting\; 10/03/2027\
+ n\n To view details of this meeting use the link: https://Ealing.mo
+ derngov.co.uk/ieagenda.aspx?M=6918
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6919-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270302T190000Z
+DTEND:20270302T200000Z
+SEQUENCE:3
+SUMMARY:Council meeting\; 02/03/2027
+LOCATION:The Atrium - Perceval House
+DESCRIPTION:19:00 The Atrium - Perceval House\n\n To view details of
+  this meeting use the link: https://Ealing.moderngov.co.uk/ieagenda
+ .aspx?M=6919
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6933-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270420T180000Z
+DTEND:20270420T190000Z
+SEQUENCE:3
+SUMMARY:Council meeting\; 20/04/2027
+LOCATION:The Atrium - Perceval House
+DESCRIPTION:19:00 The Atrium - Perceval House\n\n To view details of
+  this meeting use the link: https://Ealing.moderngov.co.uk/ieagenda
+ .aspx?M=6933
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6942-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270525T180000Z
+DTEND:20270525T190000Z
+SEQUENCE:3
+SUMMARY:Council meeting\; 25/05/2027
+LOCATION:The Atrium - Perceval House
+DESCRIPTION:19:00 The Atrium - Perceval House\n\n To view details of
+  this meeting use the link: https://Ealing.moderngov.co.uk/ieagenda
+ .aspx?M=6942
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6920-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270316T000000Z
+DTEND:20270316T010000Z
+SEQUENCE:3
+SUMMARY:Economy and Sustainability Scrutiny Panel meeting\; 16/03/20
+ 27
+LOCATION:Committee Room 5 - Perceval House
+DESCRIPTION:Economy and Sustainability Scrutiny Panel meeting\; 16/0
+ 3/2027 Committee Room 5 - Perceval House\n\n To view details of thi
+ s meeting use the link: https://Ealing.moderngov.co.uk/ieagenda.asp
+ x?M=6920
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6909-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270204T190000Z
+DTEND:20270204T200000Z
+SEQUENCE:2
+SUMMARY:Health and Adult Social Services Scrutiny Panel meeting\; 04
+ /02/2027
+LOCATION:The Liz Cantell Room\, Perceval House\, 14-16 Uxbridge Road
+ \, Ealing\, W5 2HL - Perceval House
+DESCRIPTION:19:00 The Liz Cantell Room\, Perceval House\, 14-16 Uxbr
+ idge Road\, Ealing\, W5 2HL - Perceval House\n\n To view details of
+  this meeting use the link: https://Ealing.moderngov.co.uk/ieagenda
+ .aspx?M=6909
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6943-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270504T180000Z
+DTEND:20270504T190000Z
+SEQUENCE:3
+SUMMARY:Health and Adult Social Services Scrutiny Panel meeting\; 04
+ /05/2027
+LOCATION:The Liz Cantell Room\, Perceval House\, 14-16 Uxbridge Road
+ \, Ealing\, W5 2HL - Perceval House
+DESCRIPTION:19:00 The Liz Cantell Room\, Perceval House\, 14-16 Uxbr
+ idge Road\, Ealing\, W5 2HL - Perceval House\n\n To view details of
+  this meeting use the link: https://Ealing.moderngov.co.uk/ieagenda
+ .aspx?M=6943
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6951-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270113T190000Z
+DTEND:20270113T200000Z
+SEQUENCE:6
+SUMMARY:Housing and Environment Scrutiny Panel meeting\; 13/01/2027
+LOCATION:The Liz Cantell Room\, Perceval House\, 14-16 Uxbridge Road
+ \, Ealing\, W5 2HL - Perceval House
+DESCRIPTION:19:00 The Liz Cantell Room\, Perceval House\, 14-16 Uxbr
+ idge Road\, Ealing\, W5 2HL - Perceval House\n\n To view details of
+  this meeting use the link: https://Ealing.moderngov.co.uk/ieagenda
+ .aspx?M=6951
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6952-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270422T180000Z
+DTEND:20270422T190000Z
+SEQUENCE:5
+SUMMARY:Housing and Environment Scrutiny Panel meeting\; 22/04/2027
+LOCATION:The Liz Cantell Room\, Perceval House\, 14-16 Uxbridge Road
+ \, Ealing\, W5 2HL - Perceval House
+DESCRIPTION:19:00 The Liz Cantell Room\, Perceval House\, 14-16 Uxbr
+ idge Road\, Ealing\, W5 2HL - Perceval House\n\n To view details of
+  this meeting use the link: https://Ealing.moderngov.co.uk/ieagenda
+ .aspx?M=6952
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6879-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20261223T100000Z
+DTEND:20261223T110000Z
+SEQUENCE:6
+SUMMARY:MOVED - Licensing Sub-Committee meeting\; 23/12/2026
+LOCATION:Virtual
+DESCRIPTION:10:00 Virtual\n\n To view details of this meeting use th
+ e link: https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6879
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6889-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20261223T140000Z
+DTEND:20261223T150000Z
+SEQUENCE:4
+SUMMARY:Licensing Sub-Committee meeting\; 23/12/2026
+DESCRIPTION:14:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6889
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6898-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270106T100000Z
+DTEND:20270106T110000Z
+SEQUENCE:3
+SUMMARY:Licensing Sub-Committee meeting\; 06/01/2027
+DESCRIPTION:10:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6898
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6899-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270120T100000Z
+DTEND:20270120T110000Z
+SEQUENCE:3
+SUMMARY:Licensing Sub-Committee meeting\; 20/01/2027
+DESCRIPTION:10:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6899
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6911-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270203T100000Z
+DTEND:20270203T110000Z
+SEQUENCE:3
+SUMMARY:Licensing Sub-Committee meeting\; 03/02/2027
+DESCRIPTION:10:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6911
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6912-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270217T100000Z
+DTEND:20270217T110000Z
+SEQUENCE:3
+SUMMARY:Licensing Sub-Committee meeting\; 17/02/2027
+DESCRIPTION:10:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6912
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6922-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270303T100000Z
+DTEND:20270303T110000Z
+SEQUENCE:3
+SUMMARY:Licensing Sub-Committee meeting\; 03/03/2027
+DESCRIPTION:10:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6922
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6923-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270317T100000Z
+DTEND:20270317T110000Z
+SEQUENCE:3
+SUMMARY:Licensing Sub-Committee meeting\; 17/03/2027
+DESCRIPTION:10:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6923
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6936-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270407T090000Z
+DTEND:20270407T100000Z
+SEQUENCE:3
+SUMMARY:Licensing Sub-Committee meeting\; 07/04/2027
+DESCRIPTION:10:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6936
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6937-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270421T090000Z
+DTEND:20270421T100000Z
+SEQUENCE:3
+SUMMARY:Licensing Sub-Committee meeting\; 21/04/2027
+DESCRIPTION:10:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6937
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6944-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270505T090000Z
+DTEND:20270505T100000Z
+SEQUENCE:3
+SUMMARY:Licensing Sub-Committee meeting\; 05/05/2027
+DESCRIPTION:10:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6944
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6945-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270519T090000Z
+DTEND:20270519T100000Z
+SEQUENCE:3
+SUMMARY:Licensing Sub-Committee meeting\; 19/05/2027
+DESCRIPTION:10:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6945
+END:VEVENT
+BEGIN:VEVENT
+UID:mg7000-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20261214T100000Z
+DTEND:20261214T110000Z
+SEQUENCE:1
+SUMMARY:Licensing Sub-Committee meeting\; 14/12/2026
+LOCATION:Virtual Meeting
+DESCRIPTION:10:00 Virtual Meeting\n\n To view details of this meetin
+ g use the link: https://Ealing.moderngov.co.uk/ieagenda.aspx?M=7000
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6890-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20261217T190000Z
+DTEND:20261217T200000Z
+SEQUENCE:1
+SUMMARY:Overview and Scrutiny Committee meeting\; 17/12/2026
+LOCATION:The Liz Cantell Room\, Perceval House\, 14-16 Uxbridge Road
+ \, Ealing\, W5 2HL - Perceval House
+DESCRIPTION:19:00 The Liz Cantell Room\, Perceval House\, 14-16 Uxbr
+ idge Road\, Ealing\, W5 2HL - Perceval House\n\n To view details of
+  this meeting use the link: https://Ealing.moderngov.co.uk/ieagenda
+ .aspx?M=6890
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6913-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270216T190000Z
+DTEND:20270216T200000Z
+SEQUENCE:1
+SUMMARY:Overview and Scrutiny Committee meeting\; 16/02/2027
+LOCATION:The Liz Cantell Room\, Perceval House\, 14-16 Uxbridge Road
+ \, Ealing\, W5 2HL - Perceval House
+DESCRIPTION:19:00 The Liz Cantell Room\, Perceval House\, 14-16 Uxbr
+ idge Road\, Ealing\, W5 2HL - Perceval House\n\n To view details of
+  this meeting use the link: https://Ealing.moderngov.co.uk/ieagenda
+ .aspx?M=6913
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6924-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270304T190000Z
+DTEND:20270304T200000Z
+SEQUENCE:1
+SUMMARY:Overview and Scrutiny Committee meeting\; 04/03/2027
+LOCATION:The Liz Cantell Room\, Perceval House\, 14-16 Uxbridge Road
+ \, Ealing\, W5 2HL - Perceval House
+DESCRIPTION:19:00 The Liz Cantell Room\, Perceval House\, 14-16 Uxbr
+ idge Road\, Ealing\, W5 2HL - Perceval House\n\n To view details of
+  this meeting use the link: https://Ealing.moderngov.co.uk/ieagenda
+ .aspx?M=6924
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6938-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270415T180000Z
+DTEND:20270415T190000Z
+SEQUENCE:1
+SUMMARY:Overview and Scrutiny Committee meeting\; 15/04/2027
+LOCATION:The Liz Cantell Room\, Perceval House\, 14-16 Uxbridge Road
+ \, Ealing\, W5 2HL - Perceval House
+DESCRIPTION:19:00 The Liz Cantell Room\, Perceval House\, 14-16 Uxbr
+ idge Road\, Ealing\, W5 2HL - Perceval House\n\n To view details of
+  this meeting use the link: https://Ealing.moderngov.co.uk/ieagenda
+ .aspx?M=6938
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6946-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270513T180000Z
+DTEND:20270513T190000Z
+SEQUENCE:1
+SUMMARY:Overview and Scrutiny Committee meeting\; 13/05/2027
+LOCATION:The Liz Cantell Room\, Perceval House\, 14-16 Uxbridge Road
+ \, Ealing\, W5 2HL - Perceval House
+DESCRIPTION:19:00 The Liz Cantell Room\, Perceval House\, 14-16 Uxbr
+ idge Road\, Ealing\, W5 2HL - Perceval House\n\n To view details of
+  this meeting use the link: https://Ealing.moderngov.co.uk/ieagenda
+ .aspx?M=6946
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6926-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270323T190000Z
+DTEND:20270323T200000Z
+SEQUENCE:3
+SUMMARY:Pension Fund Panel meeting\; 23/03/2027
+DESCRIPTION:19:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6926
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6968-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270203T190000Z
+DTEND:20270203T200000Z
+SEQUENCE:2
+SUMMARY:Planning Advisory Committee meeting\; 03/02/2027
+DESCRIPTION:19:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6968
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6969-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270413T180000Z
+DTEND:20270413T190000Z
+SEQUENCE:2
+SUMMARY:Planning Advisory Committee meeting\; 13/04/2027
+DESCRIPTION:19:00\n\n To view details of this meeting use the link: 
+ https://Ealing.moderngov.co.uk/ieagenda.aspx?M=6969
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6893-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20261216T000000Z
+DTEND:20261216T010000Z
+SEQUENCE:2
+SUMMARY:CANCELLED - Planning Committee meeting\; 16/12/2026
+DESCRIPTION:CANCELLED - Planning Committee meeting\; 16/12/2026\n\n 
+ To view details of this meeting use the link: https://Ealing.modern
+ gov.co.uk/ieagenda.aspx?M=6893
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6900-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270120T000000Z
+DTEND:20270120T010000Z
+SEQUENCE:1
+SUMMARY:Planning Committee meeting\; 20/01/2027
+DESCRIPTION:Planning Committee meeting\; 20/01/2027\n\n To view deta
+ ils of this meeting use the link: https://Ealing.moderngov.co.uk/ie
+ agenda.aspx?M=6900
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6914-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270224T000000Z
+DTEND:20270224T010000Z
+SEQUENCE:1
+SUMMARY:Planning Committee meeting\; 24/02/2027
+DESCRIPTION:Planning Committee meeting\; 24/02/2027\n\n To view deta
+ ils of this meeting use the link: https://Ealing.moderngov.co.uk/ie
+ agenda.aspx?M=6914
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6927-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270317T000000Z
+DTEND:20270317T010000Z
+SEQUENCE:1
+SUMMARY:Planning Committee meeting\; 17/03/2027
+DESCRIPTION:Planning Committee meeting\; 17/03/2027\n\n To view deta
+ ils of this meeting use the link: https://Ealing.moderngov.co.uk/ie
+ agenda.aspx?M=6927
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6939-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270420T230000Z
+DTEND:20270421T000000Z
+SEQUENCE:1
+SUMMARY:Planning Committee meeting\; 21/04/2027
+DESCRIPTION:Planning Committee meeting\; 21/04/2027\n\n To view deta
+ ils of this meeting use the link: https://Ealing.moderngov.co.uk/ie
+ agenda.aspx?M=6939
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6904-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270119T000000Z
+DTEND:20270119T010000Z
+SEQUENCE:2
+SUMMARY:Strategy and Change Scrutiny Panel meeting\; 19/01/2027
+DESCRIPTION:Strategy and Change Scrutiny Panel meeting\; 19/01/2027\
+ n\n To view details of this meeting use the link: https://Ealing.mo
+ derngov.co.uk/ieagenda.aspx?M=6904
+END:VEVENT
+BEGIN:VEVENT
+UID:mg6941-51@ealing.gov.uk
+DTSTAMP:20261214T092322Z
+DTSTART:20270426T230000Z
+DTEND:20270427T000000Z
+SEQUENCE:2
+SUMMARY:Strategy and Change Scrutiny Panel meeting\; 27/04/2027
+DESCRIPTION:Strategy and Change Scrutiny Panel meeting\; 27/04/2027\
+ n\n To view details of this meeting use the link: https://Ealing.mo
+ derngov.co.uk/ieagenda.aspx?M=6941
+END:VEVENT
+END:VCALENDAR
+
