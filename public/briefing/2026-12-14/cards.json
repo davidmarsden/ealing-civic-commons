@@ -1,0 +1,111 @@
+{
+  "edition": "Week of 14 December 2026",
+  "url": "ealing.civiccommons.co.uk/briefing.html",
+  "cards": [
+    {
+      "id": "00-cover",
+      "type": "cover",
+      "title": "This week in Ealing",
+      "items": [
+        "Walpole Park theatre plan is withdrawn",
+        "South Road bridge down to two narrow lanes",
+        "Mice found: two Southall food businesses fined",
+        "Fewer anti-social behaviour reports in Acton",
+        "Flu is rising fast: get your jab"
+      ]
+    },
+    {
+      "id": "01-walpole-park",
+      "type": "story",
+      "tag": "Ealing · Parks",
+      "stat": "Withdrawn",
+      "headline": "Walpole Park theatre plan is dropped",
+      "body": "Troubadour Theatres has pulled its 1,200-seat temporary theatre, saying opposition was affecting its business. A petition against it had 4,281 signatures.",
+      "source": "Around Ealing · EALING.NEWS"
+    },
+    {
+      "id": "02-south-road-bridge",
+      "type": "story",
+      "tag": "Southall · Transport",
+      "stat": "2 narrow lanes",
+      "headline": "South Road bridge stays open, with limits",
+      "body": "Two old sections are deteriorating. Vehicles of 18 tonnes or more are banned. Network Rail doesn’t expect repairs to start until late 2029.",
+      "source": "Around Ealing · Visit Southall"
+    },
+    {
+      "id": "03-food-safety",
+      "type": "story",
+      "tag": "Southall · Food safety",
+      "stat": "£26,240 + £8,745",
+      "headline": "Mice found: two Southall food businesses fined",
+      "body": "A dessert shop on The Broadway and a café in The Crescent, and their directors, must pay after council inspections.",
+      "source": "EALING.NEWS · Visit Southall"
+    },
+    {
+      "id": "04-acton-asb",
+      "type": "story",
+      "tag": "Acton · Crime",
+      "stat": "44 → 32",
+      "headline": "Fewer anti-social behaviour reports in Acton",
+      "body": "Reports to police in November, compared with a year earlier. The police operation has moved into a second phase.",
+      "source": "EALING.NEWS"
+    },
+    {
+      "id": "05-flu",
+      "type": "story",
+      "tag": "All towns · Health",
+      "stat": "+51% in a week",
+      "headline": "Flu is rising fast",
+      "body": "London hospital beds taken up by flu patients. The jab is free if you’re 65 or over, pregnant or have certain long-term conditions.",
+      "source": "EALING.NEWS"
+    },
+    {
+      "id": "06-toy-appeal",
+      "type": "story",
+      "tag": "All towns · Christmas",
+      "stat": "Until 16 Dec",
+      "headline": "Give a toy to a local child",
+      "body": "Drop new gifts for children up to 16 at The Salvation Army in Leeland Road, West Ealing.",
+      "source": "Around Ealing (council)"
+    },
+    {
+      "id": "07-platform-gap",
+      "type": "story",
+      "tag": "Ealing · Transport",
+      "stat": "Autumn 2027",
+      "headline": "Ealing Broadway platform gap to be fixed",
+      "body": "TfL will pay to raise the platform so it’s closer to Elizabeth line trains. Work is expected to start in autumn 2027.",
+      "source": "EALING.NEWS"
+    },
+    {
+      "id": "08-coming-up",
+      "type": "diary",
+      "title": "Coming up at the council",
+      "items": [
+        [
+          "Thu 17 Dec, 7pm",
+          "Overview and Scrutiny Committee"
+        ],
+        [
+          "Missed it?",
+          "Full Council, 9 December, is on YouTube"
+        ]
+      ],
+      "note": "Agendas and links in the full Briefing."
+    },
+    {
+      "id": "09-end",
+      "type": "end",
+      "title": "Read the full Briefing",
+      "body": "Every story, explained in plain English, with links to the original sources. Choose your town.",
+      "cta": "Spotted something we missed? Tell us."
+    },
+    {
+      "id": "og-image",
+      "type": "og",
+      "title": "The Briefing",
+      "subtitle": "What’s happening in Ealing’s seven towns, in plain English",
+      "teaser": "Walpole Park theatre plan withdrawn · South Road bridge limits · Southall food fines · Flu jab call"
+    }
+  ]
+}
