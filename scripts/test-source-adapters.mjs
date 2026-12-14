@@ -79,6 +79,8 @@ assert.ok(borough.items.filter(item => item.sourceId === 'this-is-ealing').every
 assert.equal(healthFor('norwood-green-residents'), undefined);
 assert.equal(healthFor('hanwell-community-forum'), undefined);
 assert.ok(!requested.some(url => url.includes('hanwellcommunityforum')), 'Hanwell Community Forum is not fetched');
+assert.equal(borough.health.find(entry => entry.id === 'visions-for-northolt'), undefined);
+assert.ok(!requested.some(url => url.includes('visionsfornortholt')), 'Visions for Northolt is not fetched');
 
 // YouTube @handles resolve to channel IDs, with caching and honest failures.
 const { channelIdFromPage, resolveYoutubeHandle } = await import('../netlify/lib/youtube-channels.mjs');
@@ -102,4 +104,4 @@ store.set('youtube/handle/offline', { channelId: 'UCyyyyyyyyyyyyyyyyyyyyyy', res
 assert.equal(await resolveYoutubeHandle('offline', { cache, fetchImpl: async () => { throw new TypeError('fetch failed'); } }), 'UCyyyyyyyyyyyyyyyyyyyyyy');
 await assert.rejects(resolveYoutubeHandle('never-seen', { cache, fetchImpl: async () => { throw new TypeError('fetch failed'); } }), /fetch failed/);
 
-console.log('Source adapters: LAGER Can, Lib Dems, Southall Community Alliance RSS, Norwood and Hanwell retirements and YouTube handles OK.');
+console.log('Source adapters: LAGER Can, Lib Dems, Southall Community Alliance RSS, Norwood, Hanwell and Visions for Northolt retirements and YouTube handles OK.');
