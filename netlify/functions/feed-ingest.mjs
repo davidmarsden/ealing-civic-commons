@@ -21,7 +21,7 @@ export async function runIngest({ origin, blobs = store({ consistency: 'strong' 
   const summary = { status: 'failed' };
   // Sources that refuse cloud-server requests are retried through a third-party
   // fetcher (see lib/fetch-fallback.mjs) for this run only.
-  const retrieval = fallback({ ownHosts: [origin] });
+  const retrieval = fallback({ ownHosts: [origin], cache: blobs });
   if (!retrieval.active) console.log('Fetch fallback inactive: APIFY_TOKEN is not set for this deploy');
   try {
     const response = await build(new Request(new URL('/.netlify/functions/combined-feed', origin)));
