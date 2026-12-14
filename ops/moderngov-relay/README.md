@@ -73,6 +73,9 @@ curl -fsS https://chat-dev.ealing.civiccommons.co.uk/_relay/moderngov/petitions 
 
 ## Allow-list details for Ealing
 
+As of 14 December 2026 the allow-list covers `mgRss.aspx` (all the RSS feeds, including committee papers) but not `mgAddCommitteesToVCalendar.aspx`: from the relay host the calendar still gets Cloudflare's "Just a moment…" challenge. Until Ealing adds it, `/calendar` returns 502 and the deploy logs a warning instead of failing.
+
+
 - server egress IPv4: `138.68.117.14`
 - destination URLs: `https://ealing.moderngov.co.uk/mgRss.aspx?XXR=0`, `https://ealing.moderngov.co.uk/mgRss.aspx?f=2`, `https://ealing.moderngov.co.uk/mgAddCommitteesToVCalendar.aspx` (meetings calendar) and the committee papers RSS
 - destination port: `443`
