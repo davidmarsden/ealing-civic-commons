@@ -20,6 +20,21 @@ const DEFAULT_BUDGET = 40;
 // run in parallel.
 const TIMEOUT_MS = 60000;
 
+// Each fallback request is a paid Apify run, and the ingest runs every 15 minutes,
+// so results are kept between runs (in Blobs, when the ingest passes a store):
+// - a retrieved page is reused for CACHE_SUCCESS_MS before the fetcher is asked again;
+// - after a failed attempt the URL is not sent to the fetcher again until a backoff
+//   has passed: 1 hour after the first failure, doubling with each further one, up
+//   to 24 hours. A retrieval resets it.
+// The direct request is still made every run, so a publisher that unblocks us is
+// read directly at once.
+export const CACHE_SUCCESS_MS = 60 * 60 * 1000;
+const BACKOFF_BASE_MS = 60 * 60 * 1000;
+const BACKOFF_MAX_MS = 24 * 60 * 60 * 1000;
+export const backoffMs = failures => Math.min(BACKOFF_MAX_MS, BACKOFF_BASE_MS * 2 ** Math.max(0, failures - 1));
+const CACHE_PREFIX = 'fetch-fallback/';
+const cacheKey = url => CACHE_PREFIX + encodeURIComponent(url).slice(0, 900);
+
 const hostOf = value => { try { return new URL(value).hostname.replace(/^www\./, ''); } catch { return null; } };
 // The site a host belongs to: news.met.police.uk and www.met.police.uk are both
 // met.police.uk. UK second-level suffixes (co.uk, police.uk, …) are kept whole.
@@ -107,7 +122,7 @@ async function fetchViaActor(originalFetch, url, token) {
 }
 
 // Wraps globalThis.fetch for the duration of an ingest run. Returns { log, restore }.
-export function installFetchFallback({ token = process.env.APIFY_TOKEN, budget = Number(process.env.FETCH_FALLBACK_BUDGET) || DEFAULT_BUDGET, ownHosts = [] } = {}) {
+export function installFetchFallback({ token = process.env.APIFY_TOKEN, budget = Number(process.env.FETCH_FALLBACK_BUDGET) || DEFAULT_BUDGET, ownHosts = [], cache = null, now = () => Date.now() } = {}) {
   const log = [];
   if (!token) return { log, restore: () => {}, active: false };
   const originalFetch = globalThis.fetch;
@@ -130,6 +145,19 @@ export function installFetchFallback({ token = process.env.APIFY_TOKEN, budget =
     if (!challenged && !shouldRetry(response, error)) { if (error) throw error; return response; }
     // Concurrent and later requests for a URL share its one fallback attempt
     // (a promise of the retrieved page, or null if the fallback failed).
+    if (!attempted.has(url) && cache) {
+      let entry = null;
+      try { entry = await cache.get(cacheKey(url), { type: 'json' }); } catch { entry = null; }
+      const direct = error ? String(error?.message || error) : challenged ? `${response.status} bot check` : response.status;
+      const age = entry?.at ? now() - Date.parse(entry.at) : Infinity;
+      if (entry?.page && age >= 0 && age < CACHE_SUCCESS_MS) {
+        log.push({ url, host, direct, outcome: 'cached', status: entry.page.status, retrievedAt: entry.at });
+        attempted.set(url, Promise.resolve(entry.page));
+      } else if (entry?.failures && age >= 0 && age < backoffMs(entry.failures)) {
+        log.push({ url, host, direct, outcome: 'backoff', failures: entry.failures, error: entry.error });
+        attempted.set(url, Promise.resolve(null));
+      }
+    }
     if (!attempted.has(url)) {
       if (used >= budget) {
         log.push({ url, host, direct: error ? String(error?.message || error) : challenged ? `${response.status} bot check` : response.status, outcome: 'budget-exhausted' });
@@ -142,9 +170,16 @@ export function installFetchFallback({ token = process.env.APIFY_TOKEN, budget =
       attempted.set(url, fetchViaActor(originalFetch, url, token).then(async fallback => {
         const page = { body: await fallback.text(), status: fallback.status, headers: Object.fromEntries(fallback.headers) };
         log.push({ url, host, direct, outcome: 'retrieved', status: page.status, ms: Date.now() - started });
+        if (cache) await cache.setJSON(cacheKey(url), { at: new Date(now()).toISOString(), page }).catch(() => {});
         return page;
-      }, fallbackError => {
-        log.push({ url, host, direct, outcome: 'failed', error: String(fallbackError?.message || fallbackError), ms: Date.now() - started });
+      }, async fallbackError => {
+        const message = String(fallbackError?.message || fallbackError);
+        log.push({ url, host, direct, outcome: 'failed', error: message, ms: Date.now() - started });
+        if (cache) {
+          let previous = null;
+          try { previous = await cache.get(cacheKey(url), { type: 'json' }); } catch { previous = null; }
+          await cache.setJSON(cacheKey(url), { at: new Date(now()).toISOString(), failures: (previous?.failures || 0) + 1, error: message.slice(0, 160) }).catch(() => {});
+        }
         return null;
       }));
     }
@@ -166,7 +201,7 @@ export const fallbackAttempts = log => log.filter(entry => entry.outcome === 're
 // by site, but only when exactly one entry uses that site (YouTube, for example,
 // serves many sources and must not mark them all).
 export function annotateRetrieval(health, log) {
-  const retrieved = log.filter(entry => entry.outcome === 'retrieved');
+  const retrieved = log.filter(entry => entry.outcome === 'retrieved' || entry.outcome === 'cached');
   if (!retrieved.length) return health;
   const strip = value => String(value || '').replace(/^https?:\/\/(www\.)?/i, '').replace(/#.*$/, '').replace(/\/+(\?|$)/, '$1');
   const siteCounts = new Map();
@@ -190,6 +225,9 @@ export function fallbackHosts(log) {
     const host = (hosts[entry.host] = hosts[entry.host] || { retrieved: 0, failed: 0, skipped: 0 });
     if (entry.outcome === 'retrieved') host.retrieved += 1;
     else if (entry.outcome === 'failed') { host.failed += 1; host.lastError = String(entry.error || '').slice(0, 160); }
+    // Served from the previous retrieval, or held back after recent failures: no request made.
+    else if (entry.outcome === 'cached') host.cached = (host.cached || 0) + 1;
+    else if (entry.outcome === 'backoff') { host.backoff = (host.backoff || 0) + 1; host.lastError = String(entry.error || '').slice(0, 160); }
     else host.skipped += 1;
   }
   return hosts;

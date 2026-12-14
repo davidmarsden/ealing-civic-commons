@@ -104,6 +104,78 @@ assert.equal(calls.filter(call => call.url.startsWith('https://api.apify.com/'))
 assert.equal(fallbackAttempts(concurrent.log), 1);
 concurrent.restore();
 
+// Between runs (with a Blobs store): a retrieved page is reused for an hour, and a
+// URL whose fallback failed is held back, 1 h after the first failure, doubling.
+{
+  const { backoffMs, CACHE_SUCCESS_MS } = await import('../netlify/lib/fetch-fallback.mjs');
+  const kv = new Map();
+  const cache = { get: async key => kv.get(key) ?? null, setJSON: async (key, value) => { kv.set(key, JSON.parse(JSON.stringify(value))); } };
+  let clock = Date.parse('2026-12-14T10:00:00Z');
+  const now = () => clock;
+  const actorCalls = () => calls.filter(call => call.url.startsWith('https://api.apify.com/')).length;
+  actorReply = url => [{ raw: `<html>${url}</html>`, fetch: { httpStatusCode: 200, contentType: 'text/html' } }];
+
+  let r = installFetchFallback({ token: 't', cache, now });
+  let n = actorCalls();
+  assert.equal(await (await fetch('https://blocked.example/news/')).text(), '<html>https://blocked.example/news/</html>');
+  assert.equal(actorCalls() - n, 1);
+  r.restore();
+
+  clock += 30 * 60 * 1000; // next runs, within the hour: no paid request
+  r = installFetchFallback({ token: 't', cache, now });
+  n = actorCalls();
+  const cachedPage = await fetch('https://blocked.example/news/');
+  assert.equal(await cachedPage.text(), '<html>https://blocked.example/news/</html>');
+  assert.equal(actorCalls() - n, 0, 'reused within the hour');
+  assert.equal(fallbackAttempts(r.log), 0, 'a reused page is not counted as a fallback request');
+  assert.deepEqual(r.log.map(entry => entry.outcome), ['cached']);
+  assert.equal(annotateRetrieval([{ id: 'a', homepage: 'https://blocked.example/' }], r.log)[0].retrievedVia, 'third-party fetcher', 'still labelled');
+  assert.equal(fallbackHosts(r.log)['blocked.example'].cached, 1);
+  // The direct request is still made, so an unblocked site is read directly.
+  assert.ok(calls.at(-1).url === 'https://blocked.example/news/' || calls.some(call => call.url === 'https://blocked.example/news/'));
+  r.restore();
+
+  clock += CACHE_SUCCESS_MS; // over an hour since the retrieval: fetched again
+  r = installFetchFallback({ token: 't', cache, now });
+  n = actorCalls();
+  await fetch('https://blocked.example/news/');
+  assert.equal(actorCalls() - n, 1);
+  r.restore();
+
+  // Failures back off: 1 h, then 2 h, then 4 h…, capped at 24 h.
+  assert.deepEqual([1, 2, 3, 6, 10].map(backoffMs).map(ms => ms / 3600000), [1, 2, 4, 24, 24]);
+  actorReply = () => new Response('quota', { status: 402 });
+  r = installFetchFallback({ token: 't', cache, now });
+  assert.equal((await fetch('https://blocked.example/other/')).status, 403);
+  r.restore();
+  clock += 45 * 60 * 1000;
+  r = installFetchFallback({ token: 't', cache, now });
+  n = actorCalls();
+  assert.equal((await fetch('https://blocked.example/other/')).status, 403, 'original response during backoff');
+  assert.equal(actorCalls() - n, 0, 'no paid request during backoff');
+  assert.deepEqual(r.log.map(entry => entry.outcome), ['backoff']);
+  r.restore();
+  clock += 20 * 60 * 1000; // 65 min after the first failure: tried again, fails again
+  r = installFetchFallback({ token: 't', cache, now });
+  n = actorCalls();
+  await fetch('https://blocked.example/other/');
+  assert.ok(actorCalls() - n >= 1);
+  r.restore();
+  clock += 90 * 60 * 1000; // second failure: 2 h backoff, so 90 min later still held back
+  r = installFetchFallback({ token: 't', cache, now });
+  n = actorCalls();
+  await fetch('https://blocked.example/other/');
+  assert.equal(actorCalls() - n, 0);
+  r.restore();
+  // A later retrieval resets the backoff.
+  clock += 31 * 60 * 1000;
+  actorReply = url => [{ raw: `<html>${url}</html>`, fetch: { httpStatusCode: 200, contentType: 'text/html' } }];
+  r = installFetchFallback({ token: 't', cache, now });
+  assert.equal((await fetch('https://blocked.example/other/')).status, 200);
+  r.restore();
+  assert.ok([...kv.values()].every(entry => !entry.failures), 'retrieval clears the failure count');
+}
+
 // Health entries are marked by host.
 const health = annotateRetrieval([{ id: 'a', homepage: 'https://www.blocked.example/' }, { id: 'b', homepage: 'https://ok.example/' }], run.log);
 assert.equal(health[0].retrievedVia, 'third-party fetcher');
