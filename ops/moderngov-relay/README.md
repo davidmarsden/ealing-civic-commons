@@ -14,7 +14,7 @@ It is deliberately **not** a general-purpose proxy. The only upstream URLs compi
 
 - `https://ealing.moderngov.co.uk/mgRss.aspx?XXR=0`
 - `https://ealing.moderngov.co.uk/mgRss.aspx?f=2`
-- `https://ealing.moderngov.co.uk/mgAddCommitteesToVCalendar.aspx?XXR=0&TPID=4564712&AC=ICS&DR=<today>-<a year from today>&PID=4564711&$LO$=1` (the date range is rewritten on every fetch, so the export never runs out)
+- `https://ealing.moderngov.co.uk/mgAddCommitteesToVCalendar.aspx?XXR=0&TPID=4565135&AC=ICS&DR=<today>-<a year from today>&PID=4565131&$LO$=1` (the date range is rewritten on every fetch, so the export never runs out)
 - `https://ealing.moderngov.co.uk/mgRss.aspx?XXR=0&RCP=922&$LO$=1` (committee papers; `MODERNGOV_PAPERS_URL` on the host overrides it)
 
 To change which committees the calendar covers, tick them on ModernGov's "Download meeting dates" page, copy the new ICS link, and update `CALENDAR_TPID` and `CALENDAR_PID` in `server.mjs`. The papers feed works the same way from the "Automatic download of committee papers" page ("Get RSS link").

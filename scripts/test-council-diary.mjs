@@ -51,8 +51,10 @@ const schools = toMeeting(events.find(e => e.UID === 'mg6934-51@ealing.gov.uk'))
 assert.deepEqual([schools.committee, schools.date, schools.time], ['Ealing Schools Forum', '2027-04-29', null]);
 assert.equal(diary(events, { from: '2027-01-12', days: 1 }).listed[0].committee, 'Ealing Safer Neighbourhood Board');
 
+assert.equal(diary(events, { from: '2027-05-05', days: 1 }).listed.at(-1).committee, 'Victoria Hall Trust Advisory Committee');
+
 // Committees outside the list of interest are dropped unless --all.
-const extra = parseIcs('BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:mg1-51@ealing.gov.uk\nSUMMARY:Victoria Hall Trust Advisory Committee meeting\; 15/12/2026\nDESCRIPTION:19:00\nEND:VEVENT\nEND:VCALENDAR\n');
+const extra = parseIcs('BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:mg1-51@ealing.gov.uk\nSUMMARY:Boundaries Panel meeting\; 15/12/2026\nDESCRIPTION:19:00\nEND:VEVENT\nEND:VCALENDAR\n');
 assert.equal(diary(extra, { from: '2026-12-14' }).listed.length, 0);
 assert.equal(diary(extra, { from: '2026-12-14', all: true }).listed.length, 1);
 
@@ -68,7 +70,7 @@ assert.equal(papers[0].url, 'https://ealing.moderngov.co.uk/documents/g6895/Agen
 // The relay rolls the calendar's date range forward: today to a year ahead.
 assert.equal(
   calendarUrl(new Date('2026-12-14T09:00:00Z')),
-  'https://ealing.moderngov.co.uk/mgAddCommitteesToVCalendar.aspx?XXR=0&TPID=4564712&AC=ICS&DR=14%2F12%2F2026-14%2F12%2F2027&PID=4564711&$LO$=1'
+  'https://ealing.moderngov.co.uk/mgAddCommitteesToVCalendar.aspx?XXR=0&TPID=4565135&AC=ICS&DR=14%2F12%2F2026-14%2F12%2F2027&PID=4565131&$LO$=1'
 );
 assert.match(calendarUrl(new Date('2027-03-01T00:30:00Z')), /DR=01%2F03%2F2027-01%2F03%2F2028&/);
 assert.ok(FEEDS.calendar.valid('BEGIN:VCALENDAR\nEND:VCALENDAR'));

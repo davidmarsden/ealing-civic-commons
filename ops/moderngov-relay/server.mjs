@@ -7,8 +7,8 @@ const PORT = Number(process.env.PORT || 8788);
 // The meetings calendar is ModernGov's "download meeting dates" ICS export for the
 // committees the editor ticked (TPID/PID identify that selection; the export works
 // logged out). Its date range is rolled forward on every fetch: today to a year ahead.
-const CALENDAR_TPID = '4564712';
-const CALENDAR_PID = '4564711';
+const CALENDAR_TPID = '4565135';
+const CALENDAR_PID = '4565131';
 // ModernGov's "automatic download of committee papers" RSS for the same committees.
 // (RCP identifies that selection; the feed works logged out.) MODERNGOV_PAPERS_URL
 // on the host overrides it.

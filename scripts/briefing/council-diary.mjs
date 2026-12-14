@@ -32,7 +32,9 @@ export const COMMITTEES_OF_INTEREST = [
   'Licensing Sub-Committee', 'Housing Delivery Cabinet Committee', 'Health and Wellbeing Board',
   'General Purposes Committee', 'Audit Committee', 'Pension Fund Panel',
   'Licensing Committee', 'Ealing Safer Neighbourhood Board', 'Ealing Schools Forum',
-  'Corporate Parent Committee', 'Standards Committee', 'Shareholder Committee'
+  'Corporate Parent Committee', 'Standards Committee', 'Shareholder Committee',
+  'Ealing Business Partnership', 'Standing Advisory Council on Religious Education',
+  'Victoria Hall Trust Advisory Committee'
 ];
 const DISPLAY_NAMES = { Council: 'Full Council' };
 const DESCRIPTIONS = {
