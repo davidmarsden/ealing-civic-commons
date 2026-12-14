@@ -7,7 +7,7 @@ The production DigitalOcean Droplet has Reserved IPv4 **138.68.117.14** configur
 - `/_relay/moderngov/rss` → raw official ModernGov publication RSS
 - `/_relay/moderngov/petitions` → raw official Ealing petitions RSS
 - `/_relay/moderngov/calendar` → ModernGov meetings calendar (ICS) for the committees the editor ticked, from today to a year ahead
-- `/_relay/moderngov/papers` → ModernGov committee papers RSS for the same committees (only once `PAPERS_URL` is set)
+- `/_relay/moderngov/papers` → ModernGov committee papers RSS for the same committees (`mgRss.aspx?XXR=0&RCP=922`)
 - `/_relay/moderngov/health` → relay health for every feed
 
 It is deliberately **not** a general-purpose proxy. The only upstream URLs compiled into `server.mjs` are:
@@ -15,7 +15,7 @@ It is deliberately **not** a general-purpose proxy. The only upstream URLs compi
 - `https://ealing.moderngov.co.uk/mgRss.aspx?XXR=0`
 - `https://ealing.moderngov.co.uk/mgRss.aspx?f=2`
 - `https://ealing.moderngov.co.uk/mgAddCommitteesToVCalendar.aspx?XXR=0&TPID=4564712&AC=ICS&DR=<today>-<a year from today>&PID=4564711&$LO$=1` (the date range is rewritten on every fetch, so the export never runs out)
-- the committee papers RSS URL in `PAPERS_URL` (or `MODERNGOV_PAPERS_URL` on the host), once set
+- `https://ealing.moderngov.co.uk/mgRss.aspx?XXR=0&RCP=922&$LO$=1` (committee papers; `MODERNGOV_PAPERS_URL` on the host overrides it)
 
 To change which committees the calendar covers, tick them on ModernGov's "Download meeting dates" page, copy the new ICS link, and update `CALENDAR_TPID` and `CALENDAR_PID` in `server.mjs`. The papers feed works the same way from the "Automatic download of committee papers" page ("Get RSS link").
 

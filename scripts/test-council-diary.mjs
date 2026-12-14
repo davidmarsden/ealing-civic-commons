@@ -6,9 +6,9 @@ import { readFile } from 'node:fs/promises';
 import { parseIcs, toMeeting, diary, diaryLine, cardItem, friendlyTime, recentPapers } from './briefing/council-diary.mjs';
 import { calendarUrl, FEEDS } from '../ops/moderngov-relay/server.mjs';
 
-// Exported from ModernGov on 14 Dec 2026 (David's committee selection).
+// Exported from ModernGov on 14 Dec 2026 (David's committee selection, second version).
 const events = parseIcs(await readFile('scripts/fixtures/moderngov-calendar.ics', 'utf8'));
-assert.equal(events.length, 42);
+assert.equal(events.length, 57);
 
 // Folded lines are joined and escapes undone.
 const hass = toMeeting(events.find(e => e.UID === 'mg6909-51@ealing.gov.uk'));
@@ -46,8 +46,13 @@ assert.match(diaryLine(council), /^<li><strong>Tuesday 2 March, 7pm: Full Counci
 assert.equal(friendlyTime('14:30'), '2.30pm');
 assert.equal(friendlyTime('00:00'), '12am');
 
+// Newly ticked committees come through, with the date from the title.
+const schools = toMeeting(events.find(e => e.UID === 'mg6934-51@ealing.gov.uk'));
+assert.deepEqual([schools.committee, schools.date, schools.time], ['Ealing Schools Forum', '2027-04-29', null]);
+assert.equal(diary(events, { from: '2027-01-12', days: 1 }).listed[0].committee, 'Ealing Safer Neighbourhood Board');
+
 // Committees outside the list of interest are dropped unless --all.
-const extra = parseIcs('BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:mg1-51@ealing.gov.uk\nSUMMARY:Standards Committee meeting\; 15/12/2026\nDESCRIPTION:19:00\nEND:VEVENT\nEND:VCALENDAR\n');
+const extra = parseIcs('BEGIN:VCALENDAR\nBEGIN:VEVENT\nUID:mg1-51@ealing.gov.uk\nSUMMARY:Victoria Hall Trust Advisory Committee meeting\; 15/12/2026\nDESCRIPTION:19:00\nEND:VEVENT\nEND:VCALENDAR\n');
 assert.equal(diary(extra, { from: '2026-12-14' }).listed.length, 0);
 assert.equal(diary(extra, { from: '2026-12-14', all: true }).listed.length, 1);
 

@@ -10,8 +10,9 @@ const PORT = Number(process.env.PORT || 8788);
 const CALENDAR_TPID = '4564712';
 const CALENDAR_PID = '4564711';
 // ModernGov's "automatic download of committee papers" RSS for the same committees.
-// Paste the "Get RSS link" URL here (or set MODERNGOV_PAPERS_URL on the host).
-const PAPERS_URL = process.env.MODERNGOV_PAPERS_URL || '';
+// (RCP identifies that selection; the feed works logged out.) MODERNGOV_PAPERS_URL
+// on the host overrides it.
+const PAPERS_URL = process.env.MODERNGOV_PAPERS_URL || 'https://ealing.moderngov.co.uk/mgRss.aspx?XXR=0&RCP=922&$LO$=1';
 
 const ddmmyyyy = date => [date.getUTCDate(), date.getUTCMonth() + 1, date.getUTCFullYear()]
   .map((n, i) => String(n).padStart(i < 2 ? 2 : 4, '0')).join('/');

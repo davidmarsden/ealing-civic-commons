@@ -30,7 +30,9 @@ export const COMMITTEES_OF_INTEREST = [
   'Health and Adult Social Services Scrutiny Panel', 'Housing and Environment Scrutiny Panel',
   'Strategy and Change Scrutiny Panel', 'Planning Committee', 'Planning Advisory Committee',
   'Licensing Sub-Committee', 'Housing Delivery Cabinet Committee', 'Health and Wellbeing Board',
-  'General Purposes Committee', 'Audit Committee', 'Pension Fund Panel'
+  'General Purposes Committee', 'Audit Committee', 'Pension Fund Panel',
+  'Licensing Committee', 'Ealing Safer Neighbourhood Board', 'Ealing Schools Forum',
+  'Corporate Parent Committee', 'Standards Committee', 'Shareholder Committee'
 ];
 const DISPLAY_NAMES = { Council: 'Full Council' };
 const DESCRIPTIONS = {
