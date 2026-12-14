@@ -65,7 +65,7 @@ The following named source surfaces are configured in the current live aggregati
 | This Is Ealing | Borough-wide | Independent local publication (events, businesses, civic stories) | Substack RSS (added Dec 2026) | **INGESTING** |
 | Ealing Today (Neighbour Net) | Borough-wide | Local news, events and local democracy reporting | RSS; `#pages/…` article links kept as the item address (single-page app) (added Dec 2026) | **INGESTING** |
 | Around Ealing | Borough-wide | Official council publication | RSS; publisher town categories retained as place metadata | **INGESTING** |
-| Visions for Northolt | Northolt | Official regeneration/project publishing | Source-specific dated-page adapter | **INGESTING** |
+| Visions for Northolt | Northolt | Official regeneration/project publishing | Source-specific dated-page adapter | **RETIRED** (14 Dec 2026): site returning HTTP 503 "temporarily disabled" since 23 Nov 2026; archived entries kept |
 | Stop The Towers — Campaign News | Ealing | Planning / development campaign | Source-specific adapter; older material retained for civic memory | **INGESTING** |
 | Friends of the Victoria Hall — Chronology | Ealing | Civic / heritage campaign | Source-specific chronology adapter | **INGESTING** |
 | Metropolitan Police — Ealing | Borough-wide | Official public-safety publishing | Official newsroom / neighbourhood material filtered for Ealing relevance | **INGESTING** |
@@ -168,7 +168,7 @@ Only step 4 earns `INGESTING`.
 
 # 5. Geographic coverage
 
-Coverage remains uneven. Acton and Ealing have dense civic-source networks. Southall now has a much healthier mixed source set spanning independent reporting, community publishing, residents/campaign groups and official records. Greenford has improved with Positive Greenford; Northolt has an implemented project source through Visions for Northolt. Hanwell now has a dedicated Community Forum source as well as Warren Farm coverage.
+Coverage remains uneven. Acton and Ealing have dense civic-source networks. Southall now has a much healthier mixed source set spanning independent reporting, community publishing, residents/campaign groups and official records. Greenford has improved with Positive Greenford; Northolt lost its project source when Visions for Northolt was retired (site disabled since November 2026). Hanwell now has a dedicated Community Forum source as well as Warren Farm coverage.
 
 **Perivale remains the clearest geographic publishing gap.** Hanwell is improved but still deserves further routine first-party source discovery, particularly if the Community Forum's upstream publishing becomes intermittent.
 

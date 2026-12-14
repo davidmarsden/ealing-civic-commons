@@ -62,16 +62,6 @@ const RSS_SOURCES = [
   }
 ];
 
-const VISIONS = {
-  id: 'visions-for-northolt',
-  name: 'Visions for Northolt',
-  url: 'https://www.visionsfornortholt.co.uk/news.html',
-  homepage: 'https://www.visionsfornortholt.co.uk/',
-  sourceClass: 'Official record',
-  towns: ['Northolt'],
-  defaultTopics: ['Community', 'Planning & development']
-};
-
 const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_', textNodeName: '#text' });
 const arr = value => value == null ? [] : Array.isArray(value) ? value : [value];
 
@@ -298,85 +288,11 @@ async function fetchRssSource(source) {
   };
 }
 
-function visionsDate(text = '') {
-  const value = String(text);
-  const range = value.match(/\b(\d{1,2})\s*[-–]\s*(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(20\d{2})\b/i);
-  if (range) return normaliseDate(`${range[1]} ${range[3]} ${range[4]} 12:00 UTC`);
-  const full = value.match(/\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)?\s*(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(20\d{2})\b/i);
-  return full ? normaliseDate(`${full[1]} ${full[2]} ${full[3]} 12:00 UTC`) : null;
-}
-
-function visionsIdentityPart(title = '') {
-  const slug = String(title)
-    .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
-    .slice(0, 96);
-  return slug || 'entry';
-}
-
-function visionsItems(html = '') {
-  const items = [];
-  const rx = /<h3\b[^>]*>([\s\S]*?)<\/h3>([\s\S]*?)(?=<h3\b|<h2\b|$)/gi;
-  let match;
-  while ((match = rx.exec(html))) {
-    const title = strip(match[1]);
-    const body = strip(match[2]);
-    if (!title || body.length < 30) continue;
-    const publishedAt = visionsDate(`${title} ${body}`);
-    if (!publishedAt) continue;
-    const identity = `${VISIONS.id}:${publishedAt.slice(0, 10)}:${visionsIdentityPart(title)}`;
-    const summary = body.length > 420 ? `${body.slice(0, 417).trimEnd()}…` : body;
-    items.push({
-      id: identity,
-      sourceId: VISIONS.id,
-      source: VISIONS.name,
-      sourceClass: VISIONS.sourceClass,
-      sourceHomepage: VISIONS.homepage,
-      mediaType: null,
-      title,
-      url: VISIONS.url,
-      canonicalUrl: null,
-      dedupeKey: identity,
-      summary,
-      publishedAt,
-      towns: VISIONS.towns,
-      topics: topicGuess(`${title} ${summary}`, VISIONS.defaultTopics),
-      derived: true,
-      derivedFrom: 'Dated item extracted from the official Visions for Northolt public news/resources page',
-      aiGenerated: false
-    });
-  }
-  return items.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
-}
-
-async function fetchVisions() {
-  const started = Date.now();
-  try {
-    const { response, text } = await fetchText(VISIONS.url);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const all = visionsItems(text);
-    const recentCutoff = Date.now() - (180 * 24 * 60 * 60 * 1000);
-    return {
-      items: all.filter(item => Date.parse(item.publishedAt) >= recentCutoff).slice(0, 8),
-      archiveItems: all.slice(0, 80),
-      health: {
-        id: VISIONS.id, name: VISIONS.name, homepage: VISIONS.homepage,
-        ok: true, status: all.length ? 'ok' : 'empty',
-        error: all.length ? null : 'Page responded but no reliably dated entries were parsed', itemCount: all.length,
-        diagnostics: [{ mode: 'dated-public-page', outcome: 'http-response', httpStatus: response.status, elapsedMs: Date.now() - started }]
-      }
-    };
-  } catch (error) {
-    const message = error?.name === 'AbortError' ? 'Timed out' : String(error?.message || error);
-    return { items: [], archiveItems: [], health: { id: VISIONS.id, name: VISIONS.name, homepage: VISIONS.homepage, ok: false, status: 'error', error: message, itemCount: 0, diagnostics: [{ mode: 'dated-public-page', outcome: 'transport-error', error: message, elapsedMs: Date.now() - started }] } };
-  }
-}
-
+// Visions for Northolt retired (14 Dec 2026): visionsfornortholt.co.uk has returned
+// HTTP 503 "This site has been temporarily disabled" since 23 Nov 2026. Items already
+// archived stay in the civic archive; the page is no longer fetched.
 export async function fetchBoroughTownSources() {
-  const results = await Promise.all([...RSS_SOURCES.map(fetchRssSource), fetchVisions()]);
+  const results = await Promise.all(RSS_SOURCES.map(fetchRssSource));
   return {
     generatedAt: new Date().toISOString(),
     items: results.flatMap(result => result.items || []),

@@ -136,7 +136,7 @@ The human-readable [Source Register v0.4](./docs/source-register-v0.4.md) distin
 
 Native RSS remains the preferred path when available, but it is no longer the only path: source-specific public-page adapters, official-register adapters and structured first-party APIs are established ingestion patterns where they preserve first-party provenance and stable identities.
 
-Further candidates are added deliberately to fill geographic and thematic gaps rather than simply maximise source count. Positive Greenford and Visions for Northolt are already live; Hanwell Community Forum (defunct) and Norwood Green Residents’ Association (no current news) have been retired, so **Perivale and Hanwell are the clearest geographic publishing gaps.**
+Further candidates are added deliberately to fill geographic and thematic gaps rather than simply maximise source count. Positive Greenford is live; Hanwell Community Forum (defunct), Norwood Green Residents’ Association (no current news) and Visions for Northolt (site disabled since November 2026) have been retired, so **Perivale, Hanwell and Northolt are the clearest geographic publishing gaps.**
 
 ## Public entity model
 
