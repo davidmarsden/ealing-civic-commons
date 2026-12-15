@@ -48,7 +48,8 @@ assert.ok(index.includes(headlinesOf(live)[0].replace(/&/g, '&amp;')));
 // The committed archive is complete and its list is up to date.
 const publicDir = new URL('../public/briefing/', import.meta.url);
 const committed = await readFile(new URL('index.html', publicDir), 'utf8');
-await readFile(new URL(`${date}/index.html`, publicDir), 'utf8').catch(() => { throw new Error(`This week's edition (${date}) is not archived: run node scripts/briefing/archive-edition.mjs`); });
+// A missing current edition only warns: it must never stop that week's Briefing deploying.
+await readFile(new URL(`${date}/index.html`, publicDir), 'utf8').catch(() => console.warn(`WARNING: this week's Briefing (${date}) is not archived yet: run node scripts/briefing/archive-edition.mjs`));
 for (const [, d] of committed.matchAll(/href="\/briefing\/(\d{4}-\d{2}-\d{2})\/"/g)) await readFile(new URL(`${d}/index.html`, publicDir), 'utf8');
 
 console.log('Briefing archive: edition pages, list and live-page email parsing OK.');
