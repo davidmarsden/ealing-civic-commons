@@ -2,6 +2,7 @@
 // from its past-edition marking, the list is newest first, and the live page
 // still parses for the email.
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
@@ -21,12 +22,13 @@ const parsed = parseBriefing(live, 'https://example.org');
 assert.equal(parsed.edition, edition);
 assert.ok(parsed.sections.some(section => section.stories.length));
 assert.ok(!JSON.stringify(parsed).includes('Past editions'));
-assert.match(live, /href="\/briefing\/">Past editions<\/a>/);
+assert.match(live, /href="\/briefing\/editions\/">Past editions<\/a>/);
 
 const archived = archivedPage(live);
 assert.equal(archived.date, date);
 assert.ok(!/briefing-signup"/.test(archived.page), 'no sign-up form on a past edition');
 assert.match(archived.page, /class="briefing-archive-note"><strong>Past edition<\/strong>/);
+assert.match(archived.page, /href="\/briefing\/editions\/">All editions/);
 assert.match(archived.page, new RegExp(`<link rel="canonical" href="https://ealing.civiccommons.co.uk/briefing/${date}/" />`));
 assert.match(archived.page, new RegExp(`og:url" content="https://ealing.civiccommons.co.uk/briefing/${date}/"`));
 assert.deepEqual(headlinesOf(archived.page), headlinesOf(live), 'stories kept as published');
@@ -41,13 +43,14 @@ for (const [d, text] of [['2026-11-30', 'Week of 30 November 2026'], ['2026-12-1
 await mkdir(path.join(dir, '2026-12-07'));
 const editions = await rebuildIndex(dir);
 assert.deepEqual(editions.map(e => e.date), ['2026-12-14', '2026-11-30']);
-const index = await readFile(path.join(dir, 'index.html'), 'utf8');
+const index = await readFile(path.join(dir, 'editions', 'index.html'), 'utf8');
 assert.ok(index.indexOf('/briefing/2026-12-14/') < index.indexOf('/briefing/2026-11-30/'));
 assert.ok(index.includes(headlinesOf(live)[0].replace(/&/g, '&amp;')));
 
 // The committed archive is complete and its list is up to date.
 const publicDir = new URL('../public/briefing/', import.meta.url);
-const committed = await readFile(new URL('index.html', publicDir), 'utf8');
+const committed = await readFile(new URL('editions/index.html', publicDir), 'utf8');
+assert.ok(!existsSync(new URL('index.html', publicDir)), 'no /briefing/index.html: Netlify serves /briefing/ as briefing.html');
 // A missing current edition only warns: it must never stop that week's Briefing deploying.
 await readFile(new URL(`${date}/index.html`, publicDir), 'utf8').catch(() => console.warn(`WARNING: this week's Briefing (${date}) is not archived yet: run node scripts/briefing/archive-edition.mjs`));
 for (const [, d] of committed.matchAll(/href="\/briefing\/(\d{4}-\d{2}-\d{2})\/"/g)) await readFile(new URL(`${d}/index.html`, publicDir), 'utf8');

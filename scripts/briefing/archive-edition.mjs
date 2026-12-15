@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Keeps a copy of a Briefing edition at /briefing/<Monday>/ and rebuilds the
-// /briefing/ list of editions.
+// /briefing/editions/ list. (Not /briefing/ itself: Netlify serves that path as
+// /briefing, i.e. the live briefing.html.)
 //
 //   node scripts/briefing/archive-edition.mjs                 archive the live public/briefing.html
 //   node scripts/briefing/archive-edition.mjs <file>          archive an edition saved elsewhere
@@ -52,7 +53,7 @@ export function archivedPage(html) {
   page = page.replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${escapeHtml(title)}" />`);
   page = page.replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`);
   page = replaceOnce(page, /<form class="briefing-signup"[\s\S]*?<\/form>/,
-    '<p class="briefing-archive-note"><strong>Past edition</strong>, kept as it was published. Links and dates are as they were that week. <a href="/briefing.html">Read this week\'s Briefing</a> · <a href="/briefing/">All editions</a></p>',
+    '<p class="briefing-archive-note"><strong>Past edition</strong>, kept as it was published. Links and dates are as they were that week. <a href="/briefing.html">Read this week\'s Briefing</a> · <a href="/briefing/editions/">All editions</a></p>',
     'the sign-up form');
   page = page.replace(/\/briefing\.css\?v=[^"]*/, CSS_HREF);
   page = page.replace(/<h1>This week in Ealing<\/h1>/, `<h1>The week in Ealing</h1>`);
@@ -74,11 +75,11 @@ export function indexPage(editions) {
   <link rel="stylesheet" href="/appearance.css" data-appearance="true" />
   <script src="/appearance.js" defer data-appearance="true"></script>
   <title>Past editions of the Briefing — Ealing Civic Commons</title>
-  <link rel="canonical" href="${ORIGIN}/briefing/" />
+  <link rel="canonical" href="${ORIGIN}/briefing/editions/" />
   <meta name="description" content="Every edition of the Briefing, Ealing Civic Commons' weekly plain-English read on the borough's seven towns." />
   <meta property="og:title" content="Past editions of the Briefing — Ealing Civic Commons" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="${ORIGIN}/briefing/" />
+  <meta property="og:url" content="${ORIGIN}/briefing/editions/" />
   <meta property="og:site_name" content="Ealing Civic Commons" />
   <link rel="stylesheet" href="/styles.css" />
   <link rel="stylesheet" href="${CSS_HREF}" />
@@ -118,7 +119,8 @@ export async function rebuildIndex(dir) {
     editions.push({ ...editionOf(html), headlines: headlinesOf(html) });
   }
   editions.sort((a, b) => b.date.localeCompare(a.date));
-  await writeFile(path.join(dir, 'index.html'), indexPage(editions));
+  await mkdir(path.join(dir, 'editions'), { recursive: true });
+  await writeFile(path.join(dir, 'editions', 'index.html'), indexPage(editions));
   return editions;
 }
 
@@ -139,7 +141,7 @@ async function main(argv) {
     }
   }
   const editions = await rebuildIndex(dir);
-  console.log(`public/briefing/index.html lists ${editions.length} edition${editions.length === 1 ? '' : 's'}`);
+  console.log(`public/briefing/editions/index.html lists ${editions.length} edition${editions.length === 1 ? '' : 's'}`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

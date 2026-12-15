@@ -1,6 +1,6 @@
 # Weekly Briefing checklist
 
-0. Make sure last week's edition is archived: `node scripts/briefing/archive-edition.mjs` (it copies the live `briefing.html` to `public/briefing/<Monday>/index.html`, unless that edition is already there, and rebuilds the `/briefing/` list of past editions).
+0. Make sure last week's edition is archived: `node scripts/briefing/archive-edition.mjs` (it copies the live `briefing.html` to `public/briefing/<Monday>/index.html`, unless that edition is already there, and rebuilds the list of past editions at `/briefing/editions/`).
 1. Update `public/briefing.html` with the week's stories, diary and "Week of …" line. For the diary, run `node scripts/briefing/council-diary.mjs --from=<Monday> --papers`: it reads ModernGov's meetings calendar through the relay and prints the `<li>` lines for `briefing-diary` and the `items` for the diary card, plus the last week's committee papers as story leads. Meetings marked MOVED are left out (the calendar doesn't say where they moved to); cancelled ones are listed as cancelled.
 2. Copy last week's folder to `public/briefing/<Monday's date>/` and edit `cards.json`. Keep the `og-image` card: change its teaser to this week's headlines.
 3. Run `node scripts/briefing/render-cards.cjs public/briefing/<date>`. This renders the social cards and the 1200 × 630 link-preview image, then points `briefing.html`'s og:image and twitter:image tags at the new image. Each week gets a new image URL, so platforms don't keep showing last week's preview.
