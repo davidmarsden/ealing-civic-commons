@@ -109,6 +109,13 @@ ${items}
 `;
 }
 
+// True when target already holds this edition (as opposed to a page copied in
+// with last week's folder, which is replaced).
+export async function alreadyArchived(target, date) {
+  if (!existsSync(target)) return false;
+  try { return editionOf(await readFile(target, 'utf8')).date === date; } catch { return false; }
+}
+
 export async function rebuildIndex(dir) {
   const editions = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
@@ -116,7 +123,10 @@ export async function rebuildIndex(dir) {
     const file = path.join(dir, entry.name, 'index.html');
     if (!existsSync(file)) continue;
     const html = await readFile(file, 'utf8');
-    editions.push({ ...editionOf(html), headlines: headlinesOf(html) });
+    const found = editionOf(html);
+    // A page copied in with another week's folder is not that week's edition.
+    if (found.date !== entry.name) { console.warn(`Skipped public/briefing/${entry.name}/index.html: it holds the ${found.edition} edition`); continue; }
+    editions.push({ ...found, headlines: headlinesOf(html) });
   }
   editions.sort((a, b) => b.date.localeCompare(a.date));
   await mkdir(path.join(dir, 'editions'), { recursive: true });
@@ -132,7 +142,7 @@ async function main(argv) {
   if (!indexOnly) {
     const { edition, date, page } = archivedPage(await readFile(source, 'utf8'));
     const target = path.join(dir, date, 'index.html');
-    if (existsSync(target) && !force) {
+    if (!force && await alreadyArchived(target, date)) {
       console.log(`${edition} is already archived at public/briefing/${date}/ (left as it is; --force replaces it)`);
     } else {
       await mkdir(path.dirname(target), { recursive: true });

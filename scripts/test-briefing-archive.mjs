@@ -6,7 +6,7 @@ import { existsSync } from 'node:fs';
 import { mkdtemp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { archivedPage, editionOf, headlinesOf, rebuildIndex } from './briefing/archive-edition.mjs';
+import { alreadyArchived, archivedPage, editionOf, headlinesOf, rebuildIndex } from './briefing/archive-edition.mjs';
 import { parseBriefing } from '../netlify/lib/briefing-email.mjs';
 
 const live = await readFile(new URL('../public/briefing.html', import.meta.url), 'utf8');
@@ -41,6 +41,12 @@ for (const [d, text] of [['2026-11-30', 'Week of 30 November 2026'], ['2026-12-1
   await writeFile(path.join(dir, d, 'index.html'), archivedPage(live.replace(/Week of [^·<]+/, `${text} `)).page);
 }
 await mkdir(path.join(dir, '2026-12-07'));
+// Last week's page copied into a new week's folder: not listed, and replaced when that week is archived.
+await mkdir(path.join(dir, '2026-12-21'));
+await writeFile(path.join(dir, '2026-12-21', 'index.html'), await readFile(path.join(dir, '2026-12-14', 'index.html'), 'utf8'));
+assert.equal(await alreadyArchived(path.join(dir, '2026-12-21', 'index.html'), '2026-12-21'), false);
+assert.equal(await alreadyArchived(path.join(dir, '2026-12-14', 'index.html'), '2026-12-14'), true);
+assert.equal(await alreadyArchived(path.join(dir, '2026-12-28', 'index.html'), '2026-12-28'), false);
 const editions = await rebuildIndex(dir);
 assert.deepEqual(editions.map(e => e.date), ['2026-12-14', '2026-11-30']);
 const index = await readFile(path.join(dir, 'editions', 'index.html'), 'utf8');
