@@ -104,10 +104,11 @@ assert.equal(calls.filter(call => call.url.startsWith('https://api.apify.com/'))
 assert.equal(fallbackAttempts(concurrent.log), 1);
 concurrent.restore();
 
-// Between runs (with a Blobs store): a retrieved page is reused for an hour, and a
+// Between runs (with a Blobs store): a retrieved page is reused for CACHE_SUCCESS_MS (6 h), and a
 // URL whose fallback failed is held back, 1 h after the first failure, doubling.
 {
   const { backoffMs, CACHE_SUCCESS_MS } = await import('../netlify/lib/fetch-fallback.mjs');
+  assert.equal(CACHE_SUCCESS_MS, 6 * 3600000, 'retrieved pages are reused for 6 hours by default');
   const kv = new Map();
   const cache = { get: async key => kv.get(key) ?? null, setJSON: async (key, value) => { kv.set(key, JSON.parse(JSON.stringify(value))); } };
   let clock = Date.parse('2026-12-14T10:00:00Z');
@@ -121,12 +122,12 @@ concurrent.restore();
   assert.equal(actorCalls() - n, 1);
   r.restore();
 
-  clock += 30 * 60 * 1000; // next runs, within the hour: no paid request
+  clock += 30 * 60 * 1000; // next runs, within the cache period: no paid request
   r = installFetchFallback({ token: 't', cache, now });
   n = actorCalls();
   const cachedPage = await fetch('https://blocked.example/news/');
   assert.equal(await cachedPage.text(), '<html>https://blocked.example/news/</html>');
-  assert.equal(actorCalls() - n, 0, 'reused within the hour');
+  assert.equal(actorCalls() - n, 0, 'reused within the cache period');
   assert.equal(fallbackAttempts(r.log), 0, 'a reused page is not counted as a fallback request');
   assert.deepEqual(r.log.map(entry => entry.outcome), ['cached']);
   assert.equal(annotateRetrieval([{ id: 'a', homepage: 'https://blocked.example/' }], r.log)[0].retrievedVia, 'third-party fetcher', 'still labelled');
@@ -135,7 +136,7 @@ concurrent.restore();
   assert.ok(calls.at(-1).url === 'https://blocked.example/news/' || calls.some(call => call.url === 'https://blocked.example/news/'));
   r.restore();
 
-  clock += CACHE_SUCCESS_MS; // over an hour since the retrieval: fetched again
+  clock += CACHE_SUCCESS_MS; // past the cache period since the retrieval: fetched again
   r = installFetchFallback({ token: 't', cache, now });
   n = actorCalls();
   await fetch('https://blocked.example/news/');
