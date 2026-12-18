@@ -22,13 +22,16 @@ const TIMEOUT_MS = 60000;
 
 // Each fallback request is a paid Apify run, and the ingest runs every 15 minutes,
 // so results are kept between runs (in Blobs, when the ingest passes a store):
-// - a retrieved page is reused for CACHE_SUCCESS_MS before the fetcher is asked again;
+// - a retrieved page is reused for CACHE_SUCCESS_MS (6 hours by default, or
+//   FETCH_FALLBACK_CACHE_HOURS) before the fetcher is asked again. At one hour, the
+//   dozens of blocked pages were re-fetched 24 times a day (about 900 paid requests,
+//   ~$1.30/day in Dec 2026); local news can wait a few hours;
 // - after a failed attempt the URL is not sent to the fetcher again until a backoff
 //   has passed: 1 hour after the first failure, doubling with each further one, up
 //   to 24 hours. A retrieval resets it.
 // The direct request is still made every run, so a publisher that unblocks us is
 // read directly at once.
-export const CACHE_SUCCESS_MS = 60 * 60 * 1000;
+export const CACHE_SUCCESS_MS = (Number(process.env.FETCH_FALLBACK_CACHE_HOURS) || 6) * 60 * 60 * 1000;
 const BACKOFF_BASE_MS = 60 * 60 * 1000;
 const BACKOFF_MAX_MS = 24 * 60 * 60 * 1000;
 export const backoffMs = failures => Math.min(BACKOFF_MAX_MS, BACKOFF_BASE_MS * 2 ** Math.max(0, failures - 1));
