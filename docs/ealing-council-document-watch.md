@@ -40,6 +40,17 @@ These feeds are fetched in parallel and normalized as one timeline source: **Eal
 
 Each item retains the originating council category, canonical document URL, publication date, Civic Commons topics and provenance marker `Ealing Council document RSS`.
 
+## Download pages
+
+Most of the council's document feeds have returned errors since October 2026. `netlify/lib/ealing-download-pages.mjs` reads the council's download category pages instead, twice a day in the background ingest, three at a time. It stops if the site refuses a request and never uses the paid fetcher.
+
+- The pages use the same file numbers and addresses as RSS, so a document keeps one Commons identity whichever way it was found. If both list it, the RSS copy wins because it has a date.
+- Only files numbered above 21628, the last one RSS delivered (13 October 2026), count as new.
+- The pages give no publication dates. A document is shown as "First seen by the Commons" on a date only if its category page had been read before. Otherwise it is shown as added between 13 October 2026 and the day it was found.
+- A document the council takes off its page is dropped from this list. If it was already archived, the archive copy remains.
+- The feeds are still tried, and feed alerts still report them as failing.
+- These documents are not promoted to the main timeline, because they have no dates.
+
 ## Committee papers
 
 The council download feeds do not cover committee papers, so these come from Open Council Network's index of Ealing meetings (`netlify/lib/ocn-meetings.mjs`): up to 8 recent and 10 coming meetings. Only the council's file names and links are used, never OCN's AI text. Dates are meeting dates. The papers are not archived as Commons items. Case hearings (licensing, sub-committees, appeals) list only the council's packs, because their individual papers can be named after residents.

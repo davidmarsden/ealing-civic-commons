@@ -17,6 +17,14 @@ const stableItemKey = id => {
   return btoa(binary).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 };
 
+// The council's download pages give no dates, so say what the Commons does know.
+const documentDate = item => {
+  if (item.publishedAt) return fmtDate(item.publishedAt);
+  if (item.firstSeenAt) return `First seen by the Commons ${fmtDate(item.firstSeenAt)}`;
+  if (item.addedAfter) return `Added between ${fmtDate(item.addedAfter)} and ${fmtDate(item.seenAt)}`;
+  return fmtDate(null);
+};
+
 function populateCategories(items) {
   const select = $('#watchCategory');
   const current = select.value;
@@ -40,7 +48,7 @@ function filteredItems() {
   return items.filter(item => {
     const topicOk = state.filters.topic === 'All' || (item.topics || []).includes(state.filters.topic);
     const categoryOk = state.filters.category === 'All' || item.documentCategory === state.filters.category;
-    const weekOk = !state.filters.thisWeek || (item.publishedAt && Date.parse(item.publishedAt) >= weekAgo);
+    const weekOk = !state.filters.thisWeek || Date.parse(item.publishedAt || item.firstSeenAt || '') >= weekAgo;
     return topicOk && categoryOk && weekOk;
   });
 }
@@ -51,6 +59,8 @@ function bindCategoryButtons(root = document) {
 
 function renderHealth() {
   const papers = state.data?.committeePapers;
+  const pages = state.data?.downloadPages;
+  $('#watchPages').textContent = pages?.checkedAt ? `Council download pages last read ${fmtDate(pages.checkedAt)}: ${pages.pagesRead} of ${pages.pagesTotal}.` : '';
   const feeds = [...(papers ? [{ label: 'Committee papers', freshness: papers.count ? 'active' : 'unavailable' }] : []), ...(state.data?.diagnostics?.feeds || [])];
   $('#watchHealth').innerHTML = feeds.map(feed => `<div class="watch-health-row"><span class="watch-health-dot ${esc(feed.freshness)}"></span><button class="watch-health-category" type="button" data-watch-category="${esc(feed.label)}">${esc(feed.label)}</button><span class="watch-health-state">${esc(feed.freshness)}</span></div>`).join('');
   bindCategoryButtons($('#watchHealth'));
@@ -77,7 +87,7 @@ function render() {
     if (item.meetingAt) return committeePaper(item, places);
     const itemPath = `/items/${stableItemKey(item.id)}`;
     const category = item.documentCategory || 'Council document';
-    return `<article class="item"><div class="item-meta"><span class="source-pill official">Official record</span><div class="item-source">Ealing Council</div><div>${esc(fmtDate(item.publishedAt))}</div>${item.stale && item.archivedAt ? `<div class="document-note">Archived by the Commons ${esc(fmtDate(item.archivedAt))}</div>` : ''}</div><div><button class="document-category" type="button" data-watch-category="${esc(category)}" title="Show only ${esc(category)} documents">${esc(category)}</button><h3><a href="${esc(itemPath)}">${esc(item.title)}</a></h3>${item.summary ? `<p class="item-summary">${esc(item.summary)}</p>` : ''}<div class="item-actions"><a href="${esc(itemPath)}">Add context →</a><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Open council document ↗</a></div><div class="tags">${places}${(item.topics || []).map(topic => `<span class="tag">${esc(topic)}</span>`).join('')}</div>${item.metadataEnriched ? '<div class="document-note">Description recovered from the linked Ealing Council download page.</div>' : ''}</div></article>`;
+    return `<article class="item"><div class="item-meta"><span class="source-pill official">Official record</span><div class="item-source">Ealing Council</div><div>${esc(documentDate(item))}</div>${item.stale && item.archivedAt ? `<div class="document-note">Archived by the Commons ${esc(fmtDate(item.archivedAt))}</div>` : ''}</div><div><button class="document-category" type="button" data-watch-category="${esc(category)}" title="Show only ${esc(category)} documents">${esc(category)}</button><h3><a href="${esc(itemPath)}">${esc(item.title)}</a></h3>${item.summary ? `<p class="item-summary">${esc(item.summary)}</p>` : ''}<div class="item-actions"><a href="${esc(itemPath)}">Add context →</a><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Open council document ↗</a></div><div class="tags">${places}${(item.topics || []).map(topic => `<span class="tag">${esc(topic)}</span>`).join('')}</div>${item.metadataEnriched ? '<div class="document-note">Description recovered from the linked Ealing Council download page.</div>' : ''}</div></article>`;
   }).join('');
   bindCategoryButtons(timeline);
 }
@@ -94,11 +104,14 @@ async function load() {
     const enabled = state.data?.diagnostics?.enabledFeeds ?? 0;
     status.textContent = `Updated ${new Intl.DateTimeFormat('en-GB', { hour:'2-digit', minute:'2-digit' }).format(new Date(state.data.generatedAt))} · ${responding}/${enabled} document feeds responding`;
     const fallback = state.data?.archiveFallback;
+    const pages = state.data?.downloadPages;
+    const pagesCurrent = pages?.checkedAt && Date.now() - Date.parse(pages.checkedAt) < 36 * 3600000;
     if (fallback && !fallback.used && !(state.data.items || []).length) {
       status.textContent = `Ealing Council's document feeds are not working (${responding}/${enabled} responding), and there are no archived documents to show yet.`;
     }
     if (fallback?.used) {
       status.textContent = `Ealing Council's document feeds are not working (${responding}/${enabled} responding). Showing the ${fallback.shown} most recent documents the Commons archived from them earlier, with the date each was archived.`;
+      if (pages?.count) status.textContent += pagesCurrent ? ' Newer documents come from the council’s download pages, which give no dates.' : ` Newer documents come from the council’s download pages, last read ${fmtDate(pages.checkedAt)}.`;
     }
     if (fallback && state.data?.committeePapers?.count) status.textContent += ' Committee papers come from a separate source and are up to date.';
     render();

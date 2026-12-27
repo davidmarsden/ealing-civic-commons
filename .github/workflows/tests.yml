@@ -31,6 +31,7 @@ jobs:
       - run: npm run test:fetch-fallback
       - run: npm run test:source-cache
       - run: npm run test:document-watch
+      - run: npm run test:download-pages
       - run: npm run test:dark-palette
       - run: npm run test:socialspec
       - run: npm run test:item-dates
