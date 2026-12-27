@@ -1,6 +1,7 @@
 import { channelFeedUrl, resolveYoutubeHandle } from '../lib/youtube-channels.mjs';
 import { store as feedStore } from '../lib/feed-snapshot.mjs';
 import { XMLParser } from 'fast-xml-parser';
+import { fetchOcnMeetings } from '../lib/ocn-meetings.mjs';
 import { enrichEalingCouncilTopics } from './ealing-council-topics.mjs';
 
 const BOROUGH_TOWNS = ['Ealing', 'Acton', 'Greenford', 'Hanwell', 'Northolt', 'Perivale', 'Southall'];
@@ -345,84 +346,6 @@ function normaliseDate(value) {
   return Number.isNaN(timestamp) ? null : new Date(timestamp).toISOString();
 }
 
-function ocnDateFromText(text = '') {
-  const monthNames = 'January|February|March|April|May|June|July|August|September|October|November|December';
-  const match = String(text).match(new RegExp(`\b(\d{1,2})\s+(${monthNames})\s+(20\d{2})\b`, 'i'));
-  return match ? normaliseDate(`${match[1]} ${match[2]} ${match[3]} 12:00 UTC`) : null;
-}
-
-function ocnTownsFromText(text = '') {
-  const haystack = String(text)
-    .replace(/\b(?:the\s+)?London Borough of Ealing(?: Council)?\b/gi, ' ')
-    .replace(/\bEaling Council\b/gi, ' ')
-    .replace(/\bEaling LBC\b/gi, ' ');
-  return BOROUGH_TOWNS.filter(town => new RegExp(`\b${town.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\b`, 'i').test(haystack));
-}
-
-function parseOcnPublicItems(source, html = '') {
-  const marker = html.search(/Weekly updates/i);
-  const recentMeetings = html.search(/Recent meetings/i);
-  const weeklyHtml = marker >= 0
-    ? html.slice(marker, recentMeetings > marker ? recentMeetings : undefined)
-    : html;
-  const headingPattern = /<h2\b[^>]*>([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2\b|$)/gi;
-  const items = [];
-  const seenMeetings = new Set();
-  let match;
-
-  while ((match = headingPattern.exec(weeklyHtml))) {
-    const title = strip(match[1]);
-    const body = match[2];
-    if (!title || /^(weekly updates|other matters|this week in ealing)$/i.test(title) || /^Ealing:\s/i.test(title)) continue;
-
-    const meetingLink = /<a\b[^>]*href=["']([^"']*\/meetings\/[^"'#?]+(?:[?#][^"']*)?)["'][^>]*>[\s\S]*?<\/a>/i.exec(body);
-    if (!meetingLink) continue;
-
-    let url;
-    try {
-      url = new URL(decodeEntities(meetingLink[1]), source.homepage).toString();
-    } catch {
-      continue;
-    }
-    if (seenMeetings.has(url)) continue;
-    seenMeetings.add(url);
-
-    const paragraphs = [];
-    const paragraphPattern = /<p\b[^>]*>([\s\S]*?)<\/p>/gi;
-    let paragraph;
-    while ((paragraph = paragraphPattern.exec(body))) {
-      const text = strip(paragraph[1]);
-      if (text && !/^This week in Ealing:?$/i.test(text)) paragraphs.push(text);
-    }
-    const description = paragraphs.join(' ').trim();
-    const combined = `${title} ${description}`;
-    const matchedTowns = ocnTownsFromText(combined);
-    const boroughWide = matchedTowns.length === 0;
-
-    items.push({
-      id: `${source.id}:${url}`,
-      sourceId: source.id,
-      source: source.name,
-      sourceClass: source.sourceClass,
-      sourceHomepage: source.homepage,
-      mediaType: null,
-      title,
-      url,
-      canonicalUrl: url,
-      summary: description.slice(0, 420),
-      publishedAt: ocnDateFromText(combined),
-      towns: boroughWide ? BOROUGH_TOWNS : matchedTowns,
-      boroughWide,
-      topics: topicGuess(combined, source.defaultTopics),
-      derived: true,
-      derivedFrom: 'OCN public Ealing council page',
-      aiGenerated: true
-    });
-  }
-
-  return items.slice(0, 15);
-}
-
 function normaliseItem(source, item) {
   const originalTitle = strip(textValue(item.title) || 'Untitled');
   const linkRaw = item.link;
@@ -459,9 +382,7 @@ function normaliseItem(source, item) {
 
 function requestHeaders(source, browserLike = false) {
   const headers = {
-    accept: source.htmlBridge
-      ? 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.5'
-      : 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5',
+    accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml;q=0.9, */*;q=0.5',
     'accept-language': 'en-GB,en;q=0.9',
     'user-agent': browserLike
       ? 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36'
@@ -530,6 +451,14 @@ async function withResolvedUrl(source) {
 
 async function fetchSource(declared) {
   const diagnostics = [];
+  if (declared.htmlBridge === 'ocn-ealing') {
+    try {
+      const items = await fetchOcnMeetings(declared, { topicsFor: title => topicGuess(title, declared.defaultTopics) });
+      return { source: declared, ok: true, status: 'ok', items, diagnostics };
+    } catch (error) {
+      return { source: declared, ok: false, status: 'error', error: errorMessage(error), items: [], diagnostics };
+    }
+  }
   let attempt, source;
   try {
     source = await withResolvedUrl(declared);
@@ -584,16 +513,6 @@ async function fetchSource(declared) {
       items: [],
       diagnostics
     };
-  }
-
-  if (source.htmlBridge === 'ocn-ealing') {
-    try {
-      const items = parseOcnPublicItems(source, attempt.body);
-      if (!items.length) throw new Error('No public Ealing meeting summaries found');
-      return { source, ok: true, status: 'ok', items, diagnostics };
-    } catch (error) {
-      return { source, ok: false, status: 'error', error: errorMessage(error), items: [], diagnostics };
-    }
   }
 
   try {

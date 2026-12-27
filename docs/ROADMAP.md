@@ -157,7 +157,7 @@ Live now:
 - curated Document Watch collections with freshness states;
 - dedicated `/document-watch.html` filtering;
 - official Ealing Council, London Assembly/City Hall and filtered Met material in the same civic pipeline;
-- Open Council Network public Ealing meeting summaries through a conservative public-page bridge;
+- Open Council Network as an index of Ealing meetings: title, date and links to the council's papers, labelled as AI-generated, without its AI summaries;
 - ModernGov agenda/minutes/decisions/issues/plans/ePetitions publication events through a public feed-reader bridge while preserving official provenance;
 - **latest-week Ealing PAM planning applications as the current planning view** with authoritative PAM deep links;
 - **durable planning archive retaining validated applications across weekly refreshes**;

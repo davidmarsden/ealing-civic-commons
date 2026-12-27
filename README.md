@@ -126,7 +126,7 @@ Ealing Council PAM remains canonical for planning applications. Civic Commons ke
 
 Ealing Culture remains canonical for its cultural news/events and directories. Civic Commons uses its structured REST data selectively as civic context: it does not reproduce the full “What’s on?” service, and `All Ealing`, publisher `Boroughwide` metadata and cross-boundary `Park Royal` geography remain distinct concepts.
 
-Open Council Network public Ealing summaries are integrated through a conservative public-page bridge. A richer API/partnership could add more structured meeting and document relationships later, but it is not a dependency.
+Open Council Network is used only as an index of Ealing meetings: title, date and links to the council's own papers. Its AI-written headlines and summaries are not shown, because they can be wrong. A richer API/partnership could add more structured meeting and document relationships later, but it is not a dependency.
 
 ## Source model
 
