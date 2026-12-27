@@ -1,4 +1,5 @@
 import { clearFollows, followCount, itemMatchesFollows, itemPlaceScope, loadFollows, stableItemKey } from './follow-store.js';
+import { paperLinks } from './paper-links.js';
 
 const initialFollowing = location.hash === '#following';
 const showDiagnostics = new URLSearchParams(location.search).get('debug') === '1';
@@ -202,7 +203,7 @@ function render() {
     const placeTags = place.boroughWide
       ? '<span class="tag">Borough-wide</span>'
       : place.towns.map(t => `<span class="tag">${esc(t)}</span>`).join('');
-    return `<article class="item"><div class="item-meta"><span class="source-pill ${pillClass(item.sourceClass)}">${esc(item.sourceClass)}</span><div class="item-source">${esc(item.source)}</div><div>${esc(fmtDate(item.publishedAt))}</div>${item.stale ? `<div class="item-stale" title="This source could not be fetched in the latest update; this is the last copy the Commons confirmed.">Source unavailable · last confirmed ${esc(ago(item.staleSince) || 'earlier')}</div>` : ''}</div><div><h3><a href="${esc(itemPath(item))}">${esc(item.title)}</a></h3>${item.summary ? `<p class="item-summary">${esc(item.summary)}</p>` : ''}<div class="item-actions"><a href="${esc(itemPath(item))}">Add context →</a>${additions}<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Read original ↗</a></div><div class="tags">${placeTags}${item.topics.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></div></article>`;
+    return `<article class="item"><div class="item-meta"><span class="source-pill ${pillClass(item.sourceClass)}">${esc(item.sourceClass)}</span><div class="item-source">${esc(item.source)}</div><div>${esc(fmtDate(item.publishedAt))}</div>${item.stale ? `<div class="item-stale" title="This source could not be fetched in the latest update; this is the last copy the Commons confirmed.">Source unavailable · last confirmed ${esc(ago(item.staleSince) || 'earlier')}</div>` : ''}</div><div><h3><a href="${esc(itemPath(item))}">${esc(item.title)}</a></h3>${item.summary ? `<p class="item-summary">${esc(item.summary)}</p>` : ''}${paperLinks(item)}<div class="item-actions"><a href="${esc(itemPath(item))}">Add context →</a>${additions}<a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Read original ↗</a></div><div class="tags">${placeTags}${item.topics.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div></div></article>`;
   }).join('');
 }
 
