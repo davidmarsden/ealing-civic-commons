@@ -2,7 +2,8 @@
 // Open Council Network is an index only: council title, date and paper links, never
 // its AI-written text. Markup trimmed from the real pages, December 2026.
 import assert from 'node:assert/strict';
-import { fetchOcnMeetings, meetingDate, OCN_LABEL } from '../netlify/lib/ocn-meetings.mjs';
+import { buildDocumentWatch } from '../netlify/functions/document-watch.mjs';
+import { committeePapers, fetchOcnCommitteePapers, fetchOcnMeetings, meetingDate, OCN_LABEL, parseMeetingPage } from '../netlify/lib/ocn-meetings.mjs';
 import { paperLinks } from '../public/paper-links.js';
 
 const entry = (id, name, line, pill = '') => `<div><a class="button timeline-button" href="/meetings/${id}">
@@ -59,4 +60,24 @@ assert.equal(meetingDate('Council'), null);
 assert.match(paperLinks(items[0]), /Council papers:.*Agenda ↗.*Reports pack ↗.*Minutes ↗/);
 assert.equal(paperLinks({ papers: [{ title: 'x', url: 'javascript:alert(1)' }] }), '');
 assert.equal(paperLinks({}), '');
+// Committee papers: recent and coming meetings, dated by meeting, named reports included.
+const named = (title, id) => `<a href="#" class="js-pdf-modal-trigger has-text-link" data-target="pdf-viewer-modal-${id}">${title}</a><div data-pdf-viewer-original-url-value="${council}/documents/s${id}/x.pdf"></div>`;
+pages.set('https://opencouncil.network/meetings/171770', cabinet + named('HMO Licensing Renewal &amp; Fees.pdf', 1) + named('Minutes of Previous Meeting.pdf', 2) + named('Jane Resident - Email 30.11.26.pdf', 3));
+pages.set('https://opencouncil.network/meetings/179658', cabinet.replaceAll('g6885', 'g7001') + named('Budget.pdf', 4));
+const papers = await fetchOcnCommitteePapers({ blobs: null, now });
+assert.deepEqual(papers.map(paper => paper.title), ['Agenda — Cabinet', 'Reports pack — Cabinet', 'Minutes — Cabinet', 'Budget — Cabinet', 'Agenda — Cabinet', 'Reports pack — Cabinet', 'Minutes — Cabinet', 'HMO Licensing Renewal & Fees — Cabinet']);
+assert.equal(papers[3].meetingAt, '2027-01-27T12:00:00.000Z');
+assert.ok(papers.every(paper => paper.publishedAt === null && paper.url.startsWith(council)));
+
+// Case hearings list only the council's packs, never papers named after residents.
+const hearing = committeePapers({ title: 'Licensing Sub-Committee - Wednesday, 13 January 2027 10.00 am', publishedAt: '2027-01-13T12:00:00.000Z' }, parseMeetingPage(cabinet + named('Jane Resident.pdf', 5)));
+assert.deepEqual(hearing.map(paper => paper.title), ['Agenda — Licensing Sub-Committee', 'Reports pack — Licensing Sub-Committee', 'Minutes — Licensing Sub-Committee']);
+
+// Document Watch carries them beside the council's documents, and copes without them.
+const council1 = { ok: true, items: [{ id: 'd', publishedAt: '2026-12-20T00:00:00Z' }], diagnostics: {} };
+const watch = await buildDocumentWatch({ fetchDocuments: async () => council1, fetchPapers: async () => papers });
+assert.equal(watch.items.length, papers.length + 1);
+assert.equal(watch.items[0].meetingAt, '2027-01-27T12:00:00.000Z', 'coming meetings first');
+const without = await buildDocumentWatch({ fetchDocuments: async () => council1, fetchPapers: async () => { throw new Error('down'); } });
+assert.deepEqual([without.items.length, without.committeePapers], [1, { count: 0, error: 'down' }]);
 console.log('Open Council Network meeting index tests passed');

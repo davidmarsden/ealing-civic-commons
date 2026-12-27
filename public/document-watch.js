@@ -50,9 +50,16 @@ function bindCategoryButtons(root = document) {
 }
 
 function renderHealth() {
-  const feeds = state.data?.diagnostics?.feeds || [];
+  const papers = state.data?.committeePapers;
+  const feeds = [...(papers ? [{ label: 'Committee papers', freshness: papers.count ? 'active' : 'unavailable' }] : []), ...(state.data?.diagnostics?.feeds || [])];
   $('#watchHealth').innerHTML = feeds.map(feed => `<div class="watch-health-row"><span class="watch-health-dot ${esc(feed.freshness)}"></span><button class="watch-health-category" type="button" data-watch-category="${esc(feed.label)}">${esc(feed.label)}</button><span class="watch-health-state">${esc(feed.freshness)}</span></div>`).join('');
   bindCategoryButtons($('#watchHealth'));
+}
+
+// Committee papers are links to the council's site, not archived Commons items.
+function committeePaper(item, places) {
+  const upcoming = Date.parse(item.meetingAt) > Date.now();
+  return `<article class="item"><div class="item-meta"><span class="source-pill official">Official record</span><div class="item-source">Ealing Council</div><div>${upcoming ? 'For meeting on' : 'Meeting of'} ${esc(fmtDate(item.meetingAt))}</div></div><div><button class="document-category" type="button" data-watch-category="${esc(item.documentCategory)}" title="Show only ${esc(item.documentCategory)}">${esc(item.documentCategory)}</button>${upcoming ? ' <span class="tag">Coming up</span>' : ''}<h3><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a></h3><div class="item-actions"><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Open council document ↗</a><a href="${esc(item.meetingUrl)}" target="_blank" rel="noopener noreferrer">Meeting page ↗</a></div><div class="tags">${places}${(item.topics || []).map(topic => `<span class="tag">${esc(topic)}</span>`).join('')}</div><div class="document-note">Listed through Open Council Network’s index. The paper is on the council’s website.</div></div></article>`;
 }
 
 function render() {
@@ -67,6 +74,7 @@ function render() {
     const places = item.boroughWide === true
       ? '<span class="tag">Borough-wide</span>'
       : (item.towns || []).map(town => `<span class="tag">${esc(town)}</span>`).join('');
+    if (item.meetingAt) return committeePaper(item, places);
     const itemPath = `/items/${stableItemKey(item.id)}`;
     const category = item.documentCategory || 'Council document';
     return `<article class="item"><div class="item-meta"><span class="source-pill official">Official record</span><div class="item-source">Ealing Council</div><div>${esc(fmtDate(item.publishedAt))}</div>${item.stale && item.archivedAt ? `<div class="document-note">Archived by the Commons ${esc(fmtDate(item.archivedAt))}</div>` : ''}</div><div><button class="document-category" type="button" data-watch-category="${esc(category)}" title="Show only ${esc(category)} documents">${esc(category)}</button><h3><a href="${esc(itemPath)}">${esc(item.title)}</a></h3>${item.summary ? `<p class="item-summary">${esc(item.summary)}</p>` : ''}<div class="item-actions"><a href="${esc(itemPath)}">Add context →</a><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Open council document ↗</a></div><div class="tags">${places}${(item.topics || []).map(topic => `<span class="tag">${esc(topic)}</span>`).join('')}</div>${item.metadataEnriched ? '<div class="document-note">Description recovered from the linked Ealing Council download page.</div>' : ''}</div></article>`;
@@ -92,6 +100,7 @@ async function load() {
     if (fallback?.used) {
       status.textContent = `Ealing Council's document feeds are not working (${responding}/${enabled} responding). Showing the ${fallback.shown} most recent documents the Commons archived from them earlier, with the date each was archived.`;
     }
+    if (fallback && state.data?.committeePapers?.count) status.textContent += ' Committee papers come from a separate source and are up to date.';
     render();
   } catch {
     status.textContent = 'Document Watch is temporarily unavailable.';

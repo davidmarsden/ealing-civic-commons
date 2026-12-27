@@ -40,6 +40,12 @@ These feeds are fetched in parallel and normalized as one timeline source: **Eal
 
 Each item retains the originating council category, canonical document URL, publication date, Civic Commons topics and provenance marker `Ealing Council document RSS`.
 
+## Committee papers
+
+The council download feeds do not cover committee papers, so these come from Open Council Network's index of Ealing meetings (`netlify/lib/ocn-meetings.mjs`): up to 8 recent and 10 coming meetings. Only the council's file names and links are used, never OCN's AI text. Dates are meeting dates. The papers are not archived as Commons items. Case hearings (licensing, sub-committees, appeals) list only the council's packs, because their individual papers can be named after residents.
+
+The relay's `/papers` feed is the official alternative; it was empty on 27 December 2026. If it carries papers in January it should replace this source.
+
 ## Freshness
 
 For enabled feeds the ingestion diagnostics calculate a simple freshness state from the newest dated item returned:
