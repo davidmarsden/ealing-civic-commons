@@ -4,6 +4,7 @@ import { getEalingDocumentMetadata, EALING_DOCUMENT_METADATA_TIMEOUT_MS } from '
 const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: '@_', textNodeName: '#text' });
 const arr = value => value == null ? [] : Array.isArray(value) ? value : [value];
 const textValue = value => value?.['#text'] ?? value ?? '';
+export const SOURCE_ID = 'ealing-council-documents';
 const DOCUMENT_TIMEOUT_MS = 2500;
 const DISCOVERY_TIMEOUT_MS = 3000;
 const METADATA_ENRICH_LIMIT = 20;
@@ -43,7 +44,7 @@ function topicsForLabel(label='') {
   if (/transport|parking|road|highway|pavement|cycling|traffic/.test(value)) topics.push('Transport');
   if (/school|education|learning|admission|child|young|youth/.test(value)) topics.push('Schools & young people');
   if (/health|social care|safeguard|carer/.test(value)) topics.push('Health & social care');
-  if (/park|leisure|sport|librar|culture|arts|history|heritage/.test(value)) topics.push('Culture & history');
+  if (/park(?!ing)|leisure|sport|librar|culture|arts|history|heritage/.test(value)) topics.push('Culture & history');
   if (/community|crime|neighbourhood/.test(value)) topics.push('Community');
   return topics.length ? [...new Set(topics)].slice(0,3) : ['Council & democracy'];
 }
@@ -112,7 +113,7 @@ function iso(value) { const parsed=Date.parse(String(value||'')); return Number.
 function freshness(lastPublishedAt) { if(!lastPublishedAt)return'empty'; const days=Math.floor((Date.now()-Date.parse(lastPublishedAt))/86400000); if(days<=180)return'active'; if(days<=730)return'quiet'; return'historical'; }
 function rawPeriod(rawTitle) { return strip(rawTitle).match(/^downloads?\s*:\s*(.+)$/i)?.[1]?.trim() || null; }
 function displayTitle(feed, rawTitle) { const title=strip(rawTitle)||'Untitled council document'; const generic=title.match(/^downloads?\s*:\s*(.+)$/i); if(generic)return `${feed.label} — ${generic[1].trim()}`; if(/^downloads?$/i.test(title))return feed.label; return title; }
-function inferTowns(value) { const text=String(value||'').replace(/\b(?:the\s+)?London Borough of Ealing(?: Council)?\b/gi,' ').replace(/\bEaling Council\b/gi,' ').replace(/\bEaling LBC\b/gi,' '); return knownTowns.filter(town=>new RegExp(`\\b${town.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\b`,'i').test(text)); }
+export function inferTowns(value) { const text=String(value||'').replace(/\b(?:the\s+)?London Borough of Ealing(?: Council)?\b/gi,' ').replace(/\bEaling Council\b/gi,' ').replace(/\bEaling LBC\b/gi,' '); return knownTowns.filter(town=>new RegExp(`\\b${town.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}\\b`,'i').test(text)); }
 function displaySummary(feed, rawTitle, description) { const cleaned=strip(description); if(cleaned&&cleaned.toLowerCase()!==strip(rawTitle).toLowerCase())return cleaned.slice(0,420); return `Official Ealing Council document published in “${feed.label}”. The Commons keeps the council document as the canonical source.`; }
 
 async function fetchFeed(feed) {

@@ -5,6 +5,7 @@ import { fetchVictoriaHallChronology } from './victoria-hall-chronology.mjs';
 import { fetchSouthallExtraSources } from './southall-extra-sources.mjs';
 import { fetchBoroughTownSources } from './borough-town-sources.mjs';
 import { archiveItems } from '../lib/civic-items.mjs';
+import { refreshDownloadPages } from '../lib/ealing-download-pages.mjs';
 import { fetchOcnCommitteePapers } from '../lib/ocn-meetings.mjs';
 
 // Archives the live feed's items plus the deep/archive-only fetches. Called by
@@ -12,7 +13,7 @@ import { fetchOcnCommitteePapers } from '../lib/ocn-meetings.mjs';
 // runs once per cycle instead of once for the snapshot and again for the archive.
 export async function runArchive(data) {
   try {
-    const [documents, rich, stopTowers, victoriaHall, southallExtras, boroughTown] = await Promise.all([
+    const [documents, rich, stopTowers, victoriaHall, southallExtras, boroughTown, downloads] = await Promise.all([
       fetchEalingCouncilDocuments().catch(error => {
         console.error('Document Watch archive enrichment failed', error);
         return null;
@@ -37,6 +38,8 @@ export async function runArchive(data) {
         console.error('Borough/town source archive enrichment failed', error);
         return { archiveItems: [] };
       }),
+      // Kept apart from `documents`, whose health must go on reporting the broken feeds.
+      refreshDownloadPages().catch(error => { console.error('Council download pages refresh failed', error); return null; }),
       // Not archived: this only keeps Document Watch's committee papers cache warm.
       fetchOcnCommitteePapers().catch(error => { console.error('Committee papers refresh failed', error); })
     ]);
@@ -44,6 +47,7 @@ export async function runArchive(data) {
     const combined = [
       ...(data.items || []),
       ...(documents?.items || []),
+      ...(downloads?.documents || []),
       ...(rich.archiveItems || []),
       ...(stopTowers.archiveItems || []),
       ...(victoriaHall.archiveItems || []),
@@ -60,6 +64,7 @@ export async function runArchive(data) {
     const result = await archiveItems(items);
     const campaignCandidates = (stopTowers.archiveItems?.length || 0) + (victoriaHall.archiveItems?.length || 0);
     console.log(`Civic item archive complete: ${result.stored} stored; ${result.newCandidates} candidates; ${result.failed} failed; manifest ${result.manifestSize}; search index ${result.searchIndexSize} (complete: ${result.searchIndexComplete}, backfilled ${result.indexBackfilled}, written: ${result.searchIndexWritten}, bytes: ${result.searchIndexBytes ?? 'unchanged'}); archive timings ${JSON.stringify(result.timings)}; rich-source candidates ${rich.archiveItems?.length || 0}; campaign candidates ${campaignCandidates}; additional Southall candidates ${southallExtras.archiveItems?.length || 0}; borough/town candidates ${boroughTown.archiveItems?.length || 0}`);
+    if (downloads?.error) console.error(`Council download pages: ${downloads.error}`);
     return { ...result, documents };
   } catch (error) {
     console.error('Civic item archive failed', error);

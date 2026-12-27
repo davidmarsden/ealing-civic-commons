@@ -1,11 +1,11 @@
-import { fetchEalingCouncilDocuments } from './ealing-council-documents.mjs';
+import { fetchEalingCouncilDocuments, SOURCE_ID } from './ealing-council-documents.mjs';
 import { listArchivedItems } from '../lib/civic-items.mjs';
 import { fetchOcnCommitteePapers } from '../lib/ocn-meetings.mjs';
+import { fileNumber, readDownloadPages } from '../lib/ealing-download-pages.mjs';
 import { topicGuess } from './feed.mjs';
 
-const SOURCE_ID = 'ealing-council-documents';
 const PAPERS_WAIT_MS = 6000;
-const dateOf = item => Date.parse(item.publishedAt || item.meetingAt || '') || 0;
+const dateOf = item => Date.parse(item.publishedAt || item.meetingAt || item.seenAt || '') || 0;
 const byDate = (a, b) => dateOf(b) - dateOf(a);
 
 // Usually served from the cache the ingest keeps warm. A slow or failed index must
@@ -21,11 +21,16 @@ async function committeePapersInTime() {
 // November 2026), the page shows the documents the Commons archived, marked
 // stale with the date each was first archived (the archive does not record later
 // sightings, so that is not a "last confirmed" date), rather than an empty list.
-export async function buildDocumentWatch({ fetchDocuments = fetchEalingCouncilDocuments, listArchive = listArchivedItems, fetchPapers = async () => [] } = {}) {
-  const [result, papers] = await Promise.all([
+export async function buildDocumentWatch({ fetchDocuments = fetchEalingCouncilDocuments, listArchive = listArchivedItems, fetchPapers = async () => [], readDownloads = async () => null } = {}) {
+  const [result, papers, downloads] = await Promise.all([
     fetchDocuments(),
-    fetchPapers().then(items => ({ items, error: null }), error => ({ items: [], error: String(error?.message || error) }))
+    fetchPapers().then(items => ({ items, error: null }), error => ({ items: [], error: String(error?.message || error) })),
+    readDownloads().catch(error => { console.error('Download pages result unavailable', error); return null; })
   ]);
+  // RSS carries real dates, so its copy of a document wins over the page listing.
+  const inFeeds = new Set((result.items || []).map(item => fileNumber(item.url)).filter(Boolean));
+  const listed = (downloads?.documents || []).filter(item => !inFeeds.has(fileNumber(item.url)));
+  const listedIds = new Set(listed.map(item => item.id));
   const live = [...(result.items || [])].sort(byDate);
   let items = live;
   let archiveFallback = null;
@@ -33,6 +38,7 @@ export async function buildDocumentWatch({ fetchDocuments = fetchEalingCouncilDo
     try {
       const archived = await listArchive({ sourceId: SOURCE_ID, limit: 100 });
       items = (archived.records || [])
+        .filter(record => !listedIds.has(record.item?.id))
         .map(record => ({ ...record.item, stale: true, archivedAt: record.archivedAt || null }))
         .sort(byDate);
       const reason = result.error || 'The council document feeds returned no documents';
@@ -44,13 +50,13 @@ export async function buildDocumentWatch({ fetchDocuments = fetchEalingCouncilDo
       archiveFallback = { used: false, reason: 'Archive unavailable' };
     }
   }
-  items = [...papers.items, ...items].sort(byDate);
-  return { generatedAt: new Date().toISOString(), source: result.source, items, archiveFallback, committeePapers: { count: papers.items.length, error: papers.error }, diagnostics: result.diagnostics, ok: result.ok || items.length > 0 };
+  items = [...papers.items, ...listed, ...items].sort(byDate);
+  return { generatedAt: new Date().toISOString(), source: result.source, items, archiveFallback, committeePapers: { count: papers.items.length, error: papers.error }, downloadPages: downloads ? { count: listed.length, checkedAt: downloads.checkedAt, pagesRead: downloads.pagesRead ?? 0, pagesTotal: downloads.pagesTotal ?? 0, error: downloads.error || null } : null, diagnostics: result.diagnostics, ok: result.ok || items.length > 0 };
 }
 
 export default async () => {
   try {
-    const { ok, ...body } = await buildDocumentWatch({ fetchPapers: committeePapersInTime });
+    const { ok, ...body } = await buildDocumentWatch({ fetchPapers: committeePapersInTime, readDownloads: readDownloadPages });
     return new Response(JSON.stringify(body), {
       status: ok ? 200 : 503,
       headers: {
