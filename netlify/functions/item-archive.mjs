@@ -5,6 +5,7 @@ import { fetchVictoriaHallChronology } from './victoria-hall-chronology.mjs';
 import { fetchSouthallExtraSources } from './southall-extra-sources.mjs';
 import { fetchBoroughTownSources } from './borough-town-sources.mjs';
 import { archiveItems } from '../lib/civic-items.mjs';
+import { fetchOcnCommitteePapers } from '../lib/ocn-meetings.mjs';
 
 // Archives the live feed's items plus the deep/archive-only fetches. Called by
 // the background ingest with the feed it has just built, so the upstream fan-out
@@ -35,7 +36,9 @@ export async function runArchive(data) {
       fetchBoroughTownSources().catch(error => {
         console.error('Borough/town source archive enrichment failed', error);
         return { archiveItems: [] };
-      })
+      }),
+      // Not archived: this only keeps Document Watch's committee papers cache warm.
+      fetchOcnCommitteePapers().catch(error => { console.error('Committee papers refresh failed', error); })
     ]);
 
     const combined = [

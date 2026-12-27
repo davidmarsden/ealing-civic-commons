@@ -324,7 +324,7 @@ function extractEalingSection(rawHtml = '') {
   return null;
 }
 
-function topicGuess(title, defaults) {
+export function topicGuess(title, defaults) {
   const text = title.toLowerCase();
   const rules = [
     ['Planning & development', /planning|development|tower|housing scheme|application|regeneration|construction/],
