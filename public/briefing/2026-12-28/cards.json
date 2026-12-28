@@ -1,0 +1,123 @@
+{
+  "edition": "Week of 28 December 2026",
+  "url": "ealing.civiccommons.co.uk/briefing.html",
+  "cards": [
+    {
+      "id": "00-cover",
+      "type": "cover",
+      "title": "This week in Ealing",
+      "items": [
+        "£1.3 million for a River Brent walk",
+        "Tribunal backs council on cramped shared homes",
+        "How patients rate Ealing Hospital’s A&E",
+        "Your car can now be towed for unpaid tickets",
+        "Help with food and a warm place to go"
+      ]
+    },
+    {
+      "id": "01-river-brent-walk",
+      "type": "story",
+      "tag": "Perivale · Hanwell · Parks",
+      "stat": "£1.3 million",
+      "headline": "Boost for a River Brent walk",
+      "body": "Better paths on the 3.5km route from Pear Tree Park in Perivale to Warren Farm in Hanwell. Half the work is due in 2026/27, the rest in 2027/28.",
+      "source": "GOV.UK · EALING.NEWS"
+    },
+    {
+      "id": "02-shared-homes",
+      "type": "story",
+      "tag": "Hanwell · Southall · Housing",
+      "stat": "144 refused",
+      "headline": "Tribunal backs council on cramped shared homes",
+      "body": "It upheld two council decisions, in Hanwell and Southall. The council has refused 144 shared-house licences in two years.",
+      "source": "Around Ealing (council)"
+    },
+    {
+      "id": "03-hospital",
+      "type": "story",
+      "tag": "All towns · Health",
+      "stat": "7.6 out of 10",
+      "headline": "How patients rate Ealing Hospital’s A&E",
+      "body": "The national average is 7.4. Being told how long the wait would be scored 5.3. Only 51 patients responded.",
+      "source": "EALING.NEWS (CQC survey)"
+    },
+    {
+      "id": "04-council-homes",
+      "type": "story",
+      "tag": "Southall · Housing",
+      "stat": "180 homes",
+      "headline": "Prime Minister visits new council homes",
+      "body": "The council bought them from Berkeley Group for £51 million: 96 for social rent and 84 for London Living Rent.",
+      "source": "EALING.NEWS"
+    },
+    {
+      "id": "05-towing",
+      "type": "story",
+      "tag": "All towns · Parking",
+      "stat": "£280",
+      "headline": "Your car can now be towed for unpaid tickets",
+      "body": "It applies if you have three or more overdue penalties and break the rules again. You pay £280 plus the penalty to get it back.",
+      "source": "EALING.NEWS"
+    },
+    {
+      "id": "06-foodbank",
+      "type": "story",
+      "tag": "All towns · Money",
+      "stat": "15,600+ parcels",
+      "headline": "Help with food this winter",
+      "body": "That’s what Ealing Foodbank gave out last year. Need a voucher? Call Citizens Advice free on 0808 208 2138, Monday to Friday.",
+      "source": "Around Ealing (council) · Ealing Council"
+    },
+    {
+      "id": "07-christmas-cards",
+      "type": "story",
+      "tag": "Acton · Southall · Greenford · Perivale",
+      "stat": "Age seven",
+      "headline": "Acton pupil wins Christmas card contest",
+      "body": "Pupils from Southall and Greenford won their age groups, and a Perivale pupil was highly commended.",
+      "source": "EALING.NEWS"
+    },
+    {
+      "id": "08-coming-up",
+      "type": "diary",
+      "title": "Coming up at the council",
+      "items": [
+        [
+          "Wed 6 Jan, 10am",
+          "Licensing Sub-Committee: cancelled"
+        ],
+        [
+          "Tue 12 Jan, 7pm",
+          "Ealing Safer Neighbourhood Board"
+        ],
+        [
+          "Wed 13 Jan, 10am",
+          "Licensing Sub-Committee"
+        ],
+        [
+          "Wed 13 Jan, 7pm",
+          "Housing and Environment Scrutiny Panel"
+        ],
+        [
+          "Thu 14 Jan, 7pm",
+          "Standards Committee"
+        ]
+      ],
+      "note": "Agendas and links in the full Briefing."
+    },
+    {
+      "id": "09-end",
+      "type": "end",
+      "title": "Read the full Briefing",
+      "body": "Every story, explained in plain English, with links to the original sources. Choose your town.",
+      "cta": "Spotted something we missed? Tell us."
+    },
+    {
+      "id": "og-image",
+      "type": "og",
+      "title": "The Briefing",
+      "subtitle": "What’s happening in Ealing’s seven towns, in plain English",
+      "teaser": "£1.3m for a River Brent walk · Cramped shared homes · Ealing Hospital A&E · Towing for unpaid tickets"
+    }
+  ]
+}
